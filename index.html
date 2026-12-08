@@ -3,862 +3,285 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Audit Mutu ISO 2025 — Tadris Matematika UIN STS Jambi</title>
+  <title>Portal Bukti Audit Mutu ISO 2025 — Prodi Tadris Matematika UIN STS Jambi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
             uin: {
-              emerald: '#047857',
-              teal: '#0F766E',
-              dark: '#064E3B',
-              navy: '#0F172A',
-              gold: '#D97706',
-              goldLight: '#FEF3C7',
-              surface: '#F8FAFC',
+              emerald: '#065f46',
+              teal: '#0d9488',
+              navy: '#0f172a',
+              gold: '#d97706',
+              light: '#f0fdf4'
             }
-          },
-          boxShadow: {
-            'soft': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
-            'bento': '0 10px 30px -5px rgba(4, 120, 87, 0.08)',
-            'glow': '0 0 25px rgba(4, 120, 87, 0.2)',
           }
         }
       }
     };
   </script>
-
   <style>
     body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-      overflow-x: hidden;
-    }
-
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-    }
-
-    .hero-mesh {
-      background-color: #0F172A;
+      background-color: #f8fafc;
       background-image:
-        radial-gradient(at 15% 15%, rgba(4, 120, 87, 0.45) 0px, transparent 55%),
-        radial-gradient(at 85% 20%, rgba(15, 118, 110, 0.4) 0px, transparent 50%),
-        radial-gradient(at 70% 85%, rgba(217, 119, 6, 0.22) 0px, transparent 50%);
+        radial-gradient(at 0% 0%, rgba(13, 148, 136, 0.08) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(217, 119, 6, 0.07) 0px, transparent 50%);
     }
-
     .glass-card {
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(226, 232, 240, 0.9);
     }
-
-    .bento-card {
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    .bento-hover {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
-    .bento-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 35px -8px rgba(4, 120, 87, 0.12);
-      border-color: rgba(4, 120, 87, 0.35);
+    .bento-hover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 35px -10px rgba(6, 95, 70, 0.14);
+      border-color: #10b981;
     }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(14px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-up {
-      animation: fadeSlideUp 0.4s ease-out forwards;
-    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-700 selection:text-white">
+<body class="text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- ==================== STICKY TOP NAVBAR ==================== -->
-  <header class="glass-nav sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <!-- Brand / Identitas Resmi -->
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-uin-emerald to-uin-teal flex items-center justify-center text-white shadow-md shrink-0">
-          <i class="fa-solid fa-square-root-variable text-lg sm:text-xl"></i>
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center font-extrabold text-white shadow-lg shadow-emerald-900/40 shrink-0">
+          ISO
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-display font-extrabold text-sm sm:text-base text-uin-navy truncate">Tadris Matematika</span>
-            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-              <i class="fa-solid fa-award text-amber-600 mr-1"></i> UNGGUL
+            <span class="text-xs font-bold tracking-wider uppercase text-emerald-400">Audit Mutu Internal & Eksternal</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              AKREDITASI UNGGUL LAMDIK
             </span>
           </div>
-          <p class="text-[11px] sm:text-xs text-slate-500 truncate">FTK — UIN Sulthan Thaha Saifuddin Jambi</p>
+          <h1 class="text-sm sm:text-base font-bold truncate text-white">
+            Prodi Tadris Matematika • FTK UIN Sulthan Thaha Saifuddin Jambi
+          </h1>
         </div>
       </div>
 
-      <!-- Quick Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200/70">
-        <a href="#ringkasan" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-uin-emerald hover:bg-white transition">Ringkasan KPI</a>
-        <a href="#daftar-audit" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-uin-emerald hover:bg-white transition">11 Bukti Audit</a>
-        <a href="#survei-kompetensi" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-uin-emerald hover:bg-white transition">Survei Lulusan</a>
-        <a href="#layanan-spmi" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:text-uin-emerald hover:bg-white transition">SPMI & Aduan</a>
-      </nav>
-
-      <!-- Auditor Progress Pill & Action -->
-      <div class="flex items-center gap-2.5 shrink-0">
-        <div class="hidden sm:flex items-center gap-2.5 bg-emerald-50 border border-emerald-200/80 px-3 py-1.5 rounded-xl">
-          <div class="text-right">
-            <p class="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">Verifikasi Auditor</p>
-            <p class="text-xs font-bold text-uin-navy"><span id="verified-count">9</span> / 11 Item Siap</p>
-          </div>
-          <div class="w-9 h-9 rounded-lg bg-uin-emerald text-white flex items-center justify-center font-display font-bold text-xs" id="verified-percent">
-            82%
-          </div>
-        </div>
-        <button onclick="openAuditSummaryModal()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-uin-navy hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2 transition shadow-sm" title="Rekap Status Audit">
-          <i class="fa-solid fa-clipboard-check text-amber-400"></i>
-          <span class="hidden sm:inline">Rekap Audit</span>
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="openSpmiModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition flex items-center gap-1.5 shadow-sm">
+          <span>🛡️</span>
+          <span class="hidden md:inline">SPMI Keluhan (11.9)</span>
+          <span class="md:hidden">SPMI</span>
+        </button>
+        <button onclick="resetAuditorChecklist()" title="Reset status centang auditor" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 border border-slate-700 transition">
+          Reset Ceklist
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION & BENTO KPI ==================== -->
-  <section id="ringkasan" class="hero-mesh text-white pt-10 pb-14 sm:pt-14 sm:pb-16 relative overflow-hidden">
-    <!-- Decorative subtle grid pattern -->
-    <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 24px 24px;"></div>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <!-- Top Badges -->
-      <div class="flex flex-wrap items-center gap-2.5 mb-5">
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Sistem Penjaminan Mutu Internal (SPMI) • ISO 2025
-        </span>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30">
-          <i class="fa-solid fa-certificate text-amber-400"></i>
-          Akreditasi UNGGUL LAMDIK (2024–2029)
-        </span>
-      </div>
+    <!-- Hero Bento Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Main Hero Banner -->
+      <div class="lg:col-span-8 rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-950 text-white p-6 sm:p-8 relative overflow-hidden shadow-xl border border-emerald-900/60">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-4 w-40 h-40 rounded-full bg-amber-500/10 blur-xl pointer-events-none"></div>
 
-      <!-- Main Hero Title & Accreditation Info -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10">
-        <div class="lg:col-span-7 space-y-4">
-          <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[42px] leading-tight tracking-tight">
-            Portal Dokumentasi & <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-amber-300">Bukti Audit Mutu</span>
-          </h1>
-          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-            Repositori terintegrasi bukti fisik dan digital <strong class="text-white">Program Studi Tadris Matematika</strong>, Fakultas Tarbiyah dan Keguruan, <strong class="text-white">UIN Sulthan Thaha Saifuddin Jambi</strong> untuk pemenuhan standar audit mutu ISO 2025 (Kode Item 11.1 – 11.11).
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-2">
-            <a href="#daftar-audit" class="px-5 py-3 rounded-xl bg-uin-emerald hover:bg-emerald-600 text-white font-semibold text-sm flex items-center gap-2 shadow-lg shadow-emerald-950/50 transition">
-              <i class="fa-solid fa-folder-open"></i> Jelajahi 11 Item Audit
-            </a>
-            <button onclick="openItemModal('11.4')" class="px-4 py-3 rounded-xl glass-card hover:bg-white/15 text-white font-medium text-sm flex items-center gap-2 transition">
-              <i class="fa-solid fa-user-graduate text-amber-300"></i> Studi Kasus Skripsi & Wisuda
-            </button>
-          </div>
-        </div>
-
-        <!-- Official Accreditation Card (Glassmorphism) -->
-        <div class="lg:col-span-5">
-          <div class="glass-card rounded-2xl p-5 sm:p-6 relative overflow-hidden">
-            <div class="flex items-start justify-between gap-4 mb-4">
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Status Akreditasi Program Studi</p>
-                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-0.5 flex items-center gap-2">
-                  PERINGKAT UNGGUL
-                  <i class="fa-solid fa-shield-halved text-amber-400 text-xl"></i>
-                </h2>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/30 text-amber-200 font-mono text-xs font-bold">
-                No. 002280
-              </span>
-            </div>
-
-            <div class="space-y-2.5 text-xs sm:text-sm text-slate-200 border-t border-white/10 pt-4">
-              <div class="flex justify-between gap-2">
-                <span class="text-slate-400">SK LAMDIK Prodi:</span>
-                <span class="font-mono font-semibold text-right">586/SK/LAMDIK/AK/S/VI/2024</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-slate-400">Masa Berlaku:</span>
-                <span class="font-semibold text-emerald-300 text-right">13 Maret 2024 – 12 Maret 2029</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-slate-400">SK BAN-PT Institusi:</span>
-                <span class="font-mono font-semibold text-right">2237/SK/BAN-PT/AK/PT/XII/2024</span>
-              </div>
-            </div>
-
-            <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between">
-              <span class="text-[11px] text-slate-300">www.matematika.ftk.uinjambi.ac.id</span>
-              <button onclick="openItemModal('11.6')" class="text-xs font-semibold text-amber-300 hover:text-amber-200 flex items-center gap-1">
-                Lihat Sertifikat <i class="fa-solid fa-arrow-right text-[10px]"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- BENTO KPI CARDS (4 Grid) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- KPI 1 -->
-        <div class="glass-card rounded-2xl p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-300">Total Klausul Audit</p>
-            <div class="flex items-baseline gap-2 mt-1">
-              <span class="font-display font-extrabold text-3xl text-white">11</span>
-              <span class="text-xs font-semibold text-emerald-300">Item (11.1 – 11.11)</span>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2">Mencakup Kurikulum, Skripsi, Wisuda & SPMI</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 shrink-0">
-            <i class="fa-solid fa-list-check text-lg"></i>
-          </div>
-        </div>
-
-        <!-- KPI 2 -->
-        <div class="glass-card rounded-2xl p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-300">Kesiapan Dokumen</p>
-            <div class="flex items-baseline gap-2 mt-1">
-              <span class="font-display font-extrabold text-3xl text-white">9 Lengkap</span>
-              <span class="text-xs font-semibold text-amber-300">• 2 Proses</span>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2">Revisi Kurikulum 2026 & LED 2028 berjalan</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0">
-            <i class="fa-solid fa-file-circle-check text-lg"></i>
-          </div>
-        </div>
-
-        <!-- KPI 3 -->
-        <div class="glass-card rounded-2xl p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-300">Survei Pengguna Lulusan</p>
-            <div class="flex items-baseline gap-2 mt-1">
-              <span class="font-display font-extrabold text-3xl text-white">3.13</span>
-              <span class="text-xs font-semibold text-emerald-300">/ 4.00 Skala</span>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2">493 Responden dari 334 Institusi Pengguna</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-300 shrink-0">
-            <i class="fa-solid fa-chart-pie text-lg"></i>
-          </div>
-        </div>
-
-        <!-- KPI 4 -->
-        <div class="glass-card rounded-2xl p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-300">Toleransi Plagiasi Maks.</p>
-            <div class="flex items-baseline gap-2 mt-1">
-              <span class="font-display font-extrabold text-3xl text-white">25%</span>
-              <span class="text-xs font-semibold text-emerald-300">SK Rektor 1669</span>
-            </div>
-            <p class="text-[11px] text-slate-400 mt-2">Studi Kasus: Eriza Salsabila (21% — Lolos)</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 shrink-0">
-            <i class="fa-solid fa-magnifying-glass-chart text-lg"></i>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== MAIN CONTENT AREA ==================== -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-14">
-
-    <!-- ==================== SECTION 1: SEARCH, FILTER & 11 AUDIT ITEMS ==================== -->
-    <section id="daftar-audit" class="space-y-6">
-      <!-- Section Header -->
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-uin-emerald">
-            <i class="fa-solid fa-folder-tree"></i> Direktori Bukti Fisik & Digital
-          </span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uin-navy mt-1">
-            Daftar Klausul Audit Mutu (11.1 – 11.11)
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Klik kartu mana saja untuk melihat rincian bukti audit, daftar dokumen pendukung, dan pratinjau berkas.
-          </p>
-        </div>
-
-        <!-- View Mode & Reset -->
-        <div class="flex items-center gap-2 self-start md:self-auto">
-          <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-sm">
-            <button id="btn-grid-view" onclick="setViewMode('grid')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-uin-emerald text-white flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-grip"></i> Grid
-            </button>
-            <button id="btn-list-view" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-uin-navy flex items-center gap-1.5 transition">
-              <i class="fa-solid fa-list"></i> List
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Search & Filter Control Panel -->
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-soft space-y-4">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <!-- Real-Time Search Input -->
-          <div class="lg:col-span-6 relative">
-            <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
-            <input
-              type="text"
-              id="search-input"
-              oninput="handleFilterChange()"
-              placeholder="Cari kode (11.4), judul dokumen, Eriza Salsabila, Geogebra, EDOM, LAMDIK..."
-              class="w-full pl-11 pr-10 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm text-uin-navy placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-uin-emerald/30 focus:border-uin-emerald transition"
-            />
-            <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1">
-              <i class="fa-solid fa-circle-xmark"></i>
-            </button>
-          </div>
-
-          <!-- Status Filter Dropdown -->
-          <div class="lg:col-span-3">
-            <div class="relative">
-              <i class="fa-solid fa-filter absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-              <select
-                id="status-filter"
-                onchange="handleFilterChange()"
-                class="w-full pl-9 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-uin-emerald/30 focus:border-uin-emerald transition"
-              >
-                <option value="all">Semua Status Dokumen</option>
-                <option value="lengkap">Status: Lengkap / Siap (9)</option>
-                <option value="proses">Status: Dalam Proses (2)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Action Filter Dropdown -->
-          <div class="lg:col-span-3">
-            <div class="relative">
-              <i class="fa-solid fa-bolt absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-500 text-xs"></i>
-              <select
-                id="action-filter"
-                onchange="handleFilterChange()"
-                class="w-full pl-9 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-uin-emerald/30 focus:border-uin-emerald transition"
-              >
-                <option value="all">Semua Jenis Tindakan</option>
-                <option value="Lampirkan">Tindakan: Lampirkan</option>
-                <option value="Siapkan">Tindakan: Siapkan</option>
-              </select>
-            </div>
-          </div>
-        </div>
-
-        <!-- Category Pill Tabs -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-2" id="category-tabs">
-            <button data-cat="all" onclick="setCategory('all')" class="cat-pill active px-3.5 py-2 rounded-xl text-xs font-semibold bg-uin-navy text-white transition">
-              Semua Item (11)
-            </button>
-            <button data-cat="kurikulum" onclick="setCategory('kurikulum')" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">
-              <i class="fa-solid fa-book-open mr-1 text-uin-emerald"></i> Kurikulum & Pembelajaran (11.1–11.3)
-            </button>
-            <button data-cat="tugas-akhir" onclick="setCategory('tugas-akhir')" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">
-              <i class="fa-solid fa-graduation-cap mr-1 text-amber-600"></i> Tugas Akhir & Wisuda (11.4–11.5)
-            </button>
-            <button data-cat="mutu" onclick="setCategory('mutu')" class="cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition">
-              <i class="fa-solid fa-award mr-1 text-teal-600"></i> Mutu, Survei & Akreditasi (11.6–11.11)
-            </button>
-          </div>
-
-          <p class="text-xs text-slate-500 font-medium">
-            Menampilkan <span id="visible-count" class="font-bold text-uin-navy">11</span> dari 11 klausul audit
-          </p>
-        </div>
-      </div>
-
-      <!-- Cards Container (Dynamic Rendered) -->
-      <div id="audit-cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Populated by JS -->
-      </div>
-
-      <!-- Empty State when Search Yields Nothing -->
-      <div id="empty-state" class="hidden bg-white rounded-2xl p-12 text-center border border-slate-200">
-        <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
-          <i class="fa-solid fa-folder-open"></i>
-        </div>
-        <h3 class="font-display font-bold text-lg text-uin-navy">Tidak ada bukti audit yang cocok</h3>
-        <p class="text-sm text-slate-500 max-w-md mx-auto mt-1">
-          Kata kunci atau kombinasi filter yang Anda pilih tidak ditemukan dalam daftar dokumen ISO 2025.
-        </p>
-        <button onclick="resetAllFilters()" class="mt-4 px-4 py-2.5 rounded-xl bg-uin-emerald text-white text-xs font-semibold hover:bg-emerald-800 transition">
-          Reset Semua Filter
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== SECTION 2: HIGHLIGHT STUDI KASUS LULUSAN (11.4 & 11.5) ==================== -->
-    <section class="bg-white rounded-3xl border border-slate-200/90 shadow-soft overflow-hidden">
-      <div class="bg-gradient-to-r from-uin-navy via-slate-900 to-uin-dark p-6 sm:p-8 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-2">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-semibold">
-            <i class="fa-solid fa-star"></i> Sampel Audit Komprehensif • Item 11.4 & 11.5
-          </div>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl">
-            Studi Kasus Lulusan: Eriza Salsabila, S.Pd.
-          </h2>
-          <p class="text-sm text-slate-300 max-w-2xl">
-            Rekam jejak lengkap proses akademik dari pembimbingan skripsi, uji plagiasi, sidang munaqasah, yudisium, pelaporan Forlap PDDIKTI, hingga penerbitan Ijazah Nasional.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2.5 shrink-0">
-          <button onclick="openItemModal('11.4')" class="px-4 py-2.5 rounded-xl bg-uin-emerald hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-2 transition">
-            <i class="fa-solid fa-book"></i> Detail Skripsi (11.4)
-          </button>
-          <button onclick="openItemModal('11.5')" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white text-xs font-semibold flex items-center gap-2 transition">
-            <i class="fa-solid fa-scroll"></i> Detail Wisuda & Ijazah (11.5)
-          </button>
-        </div>
-      </div>
-
-      <!-- Bento Grid Inside Case Study -->
-      <div class="p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Student Biodata & Thesis Card -->
-        <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-5 sm:p-6 border border-slate-200/80 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
-            <div class="flex items-center gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-uin-emerald to-uin-teal text-white font-display font-extrabold text-xl flex items-center justify-center shadow-sm shrink-0">
-                ES
-              </div>
-              <div>
-                <h3 class="font-display font-bold text-lg text-uin-navy">Eriza Salsabila</h3>
-                <p class="text-xs font-mono text-slate-600">NIM: <strong class="text-uin-emerald">208180026</strong> • Masuk: 9 April 2018</p>
-                <p class="text-xs text-slate-500 mt-0.5">Jambi, 15 Februari 2000 • Kel. Pinang Merah, Kota Jambi</p>
-              </div>
-            </div>
-            <span class="self-start sm:self-center px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200">
-              <i class="fa-solid fa-circle-check mr-1"></i> Lulus 2024/2025 Genap
+        <div class="relative z-10 space-y-4">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              Klausul 11 • Dokumen Bukti Audit 2025/2026
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-200">
+              www.matematika.ftk.uinjambi.ac.id
             </span>
           </div>
 
-          <div>
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Judul Skripsi Munaqasah</p>
-            <p class="font-display font-bold text-base text-uin-navy leading-snug bg-white p-4 rounded-xl border border-slate-200/80">
-              “Growth dan Fixed Mindset Siswa dalam Pembelajaran Matematika di Madrasah Tsanawiyah Nurul Falah Kota Jambi”
-            </p>
-          </div>
+          <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+            Repositori Terpadu Bukti Audit Mutu <span class="text-emerald-400">ISO 2025</span>
+          </h2>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
-              <p class="text-[11px] text-slate-500">Nilai Sidang</p>
-              <p class="font-display font-extrabold text-lg text-uin-navy mt-0.5">78,12 <span class="text-xs font-bold text-uin-emerald">(B+)</span></p>
+          <p class="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+            Akses cepat seluruh dokumen pendukung audit akademik, kurikulum OBE, bukti pembelajaran, sampel tugas akhir & wisuda alumni, akreditasi LAMDIK Unggul, hingga survei kepuasan pemangku kepentingan.
+          </p>
+
+          <!-- Progress Verifikasi Auditor -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+              <span class="text-emerald-300">Progres Verifikasi Auditor</span>
+              <span id="auditProgressText" class="text-white">0 / 11 Item Terverifikasi (0%)</span>
             </div>
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
-              <p class="text-[11px] text-slate-500">IPK Akhir</p>
-              <p class="font-display font-extrabold text-lg text-uin-navy mt-0.5">3,61</p>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
-              <p class="text-[11px] text-slate-500">Uji Plagiasi</p>
-              <p class="font-display font-extrabold text-lg text-emerald-700 mt-0.5">21% <span class="text-[10px] font-normal text-slate-400">/ 25%</span></p>
-            </div>
-            <div class="bg-white p-3.5 rounded-xl border border-slate-200/80">
-              <p class="text-[11px] text-slate-500">Yudisium</p>
-              <p class="font-display font-bold text-xs text-amber-700 mt-1.5">Sangat Memuaskan</p>
+            <div class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden p-0.5 border border-white/10">
+              <div id="auditProgressBar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
             </div>
           </div>
         </div>
+      </div>
 
-        <!-- Timeline & Official Certificate Details -->
-        <div class="lg:col-span-5 bg-emerald-50/60 rounded-2xl p-5 sm:p-6 border border-emerald-200/70 flex flex-col justify-between space-y-5">
-          <div>
-            <h4 class="font-display font-bold text-base text-uin-navy flex items-center gap-2 mb-4">
-              <i class="fa-solid fa-award text-amber-600"></i> Legalisasi & Ijazah Nasional
-            </h4>
-            <ul class="space-y-3 text-xs sm:text-sm">
-              <li class="flex items-start justify-between gap-2 pb-2.5 border-b border-emerald-200/60">
-                <span class="text-slate-600">No. Ijazah Nasional:</span>
-                <span class="font-mono font-bold text-uin-navy text-right">201016842022025100043</span>
-              </li>
-              <li class="flex items-start justify-between gap-2 pb-2.5 border-b border-emerald-200/60">
-                <span class="text-slate-600">Tanggal Sidang / Lulus:</span>
-                <span class="font-semibold text-uin-navy text-right">07 Agustus 2025</span>
-              </li>
-              <li class="flex items-start justify-between gap-2 pb-2.5 border-b border-emerald-200/60">
-                <span class="text-slate-600">Tanggal Terbit Ijazah:</span>
-                <span class="font-semibold text-uin-navy text-right">28 November 2025</span>
-              </li>
-              <li class="flex items-start justify-between gap-2 pb-2.5 border-b border-emerald-200/60">
-                <span class="text-slate-600">Pembimbing I & II:</span>
-                <span class="font-medium text-uin-navy text-right">Prof. Dr. H. Martinis Yamin, M.Pd & Ainun Mardia, S.Pd., M.Sc</span>
-              </li>
-              <li class="flex items-start justify-between gap-2">
-                <span class="text-slate-600">Pengesahan Ijazah:</span>
-                <span class="font-medium text-uin-navy text-right">Prof. Dr. H. Kasful Anwar, M.Pd (Rektor) & Dr. Hj. Fadlilah, M.Pd (Dekan)</span>
-              </li>
-            </ul>
+      <!-- Right Bento Stats -->
+      <div class="lg:col-span-4 grid grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-lg">📂</div>
+          <div class="mt-3">
+            <div class="text-2xl font-extrabold text-slate-900">11 Klausul</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Kode Item 11.1 – 11.11</div>
           </div>
+        </div>
 
-          <div class="bg-white/90 rounded-xl p-3.5 border border-emerald-200 flex items-center justify-between gap-3">
-            <div class="text-xs">
-              <p class="font-bold text-uin-navy">5 Syarat Wisuda Terpenuhi</p>
-              <p class="text-slate-500">Yudisium, Daftar Daring, SKL ber-PIN, Serah Skripsi, Exit Survey</p>
-            </div>
-            <span class="px-2.5 py-1 rounded-lg bg-uin-emerald text-white text-[11px] font-bold shrink-0">100% Valid</span>
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">🏆</div>
+          <div class="mt-3">
+            <div class="text-2xl font-extrabold text-emerald-700">UNGGUL</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">LAMDIK • s.d. 12 Mar 2029</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-lg">📊</div>
+          <div class="mt-3">
+            <div class="text-2xl font-extrabold text-slate-900">3.13 / 4.00</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Survei 493 Pengguna Lulusan</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex flex-col justify-between shadow-sm">
+          <div class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg">🎓</div>
+          <div class="mt-3">
+            <div class="text-lg font-extrabold text-slate-900 leading-tight">Eriza Salsabila</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Sampel Audit • IPK 3.61 (S.Pd.)</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SECTION 3: VISUALISASI SURVEI PENGGUNA LULUSAN (ITEM 11.7) ==================== -->
-    <section id="survei-kompetensi" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-uin-teal">
-            <i class="fa-solid fa-chart-column"></i> Bukti Audit Item 11.7 • Kepuasan Interested Parties
-          </span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uin-navy mt-1">
-            Profil Kompetensi Lulusan FTK Berdasarkan Survei Pengguna
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Visualisasi interaktif 9 dimensi kompetensi (27 indikator) dari persepsi pengguna lulusan di lapangan • Diperbarui: <strong>2 Desember 2026</strong>.
-          </p>
+    <!-- Search, Filter & View Controls -->
+    <section class="glass-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-slate-400">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari kode item (mis. 11.4), judul dokumen, Geogebra, LAMDIK, Eriza..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+          />
         </div>
-        <button onclick="openItemModal('11.7')" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-uin-navy shadow-sm flex items-center gap-2 transition">
-          <i class="fa-solid fa-file-lines text-uin-emerald"></i> Buka Laporan Lengkap 11.7
-        </button>
+
+        <!-- Category Filter -->
+        <select id="categoryFilter" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="all">Semua Kategori</option>
+          <option value="Kurikulum">Kurikulum & Pedoman</option>
+          <option value="Pembelajaran">Pembelajaran & Praktikum</option>
+          <option value="Tugas Akhir & Wisuda">Tugas Akhir & Wisuda</option>
+          <option value="Mutu & Akreditasi">Mutu, Akreditasi & Evaluasi</option>
+        </select>
+
+        <!-- Status Filter -->
+        <select id="statusFilter" class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <option value="all">Semua Status</option>
+          <option value="Lengkap">Tersedia / Lengkap</option>
+          <option value="Dalam Proses">Sedang Proses / Review</option>
+          <option value="verified">Sudah Diverifikasi Auditor</option>
+          <option value="unverified">Belum Diverifikasi</option>
+        </select>
+
+        <!-- View Mode Toggle -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start md:self-auto">
+          <button id="gridViewBtn" onclick="setViewMode('grid')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition">
+            Grid
+          </button>
+          <button id="listViewBtn" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition">
+            Tabel
+          </button>
+        </div>
       </div>
 
-      <!-- Bento Grid Survey Visualization -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Left 4 Metrics -->
-        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-4">
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-soft">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Responden</span>
-              <span class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center text-xs"><i class="fa-solid fa-users"></i></span>
-            </div>
-            <p class="font-display font-extrabold text-3xl text-uin-navy mt-2">493</p>
-            <p class="text-xs text-slate-500 mt-1">Dari <strong>334 institusi</strong> mitra terlibat</p>
-          </div>
-
-          <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-soft">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Rata-rata Skor</span>
-              <span class="w-8 h-8 rounded-lg bg-emerald-50 text-uin-emerald flex items-center justify-center text-xs"><i class="fa-solid fa-star-half-stroke"></i></span>
-            </div>
-            <p class="font-display font-extrabold text-3xl text-uin-emerald mt-2">3.13 <span class="text-base font-semibold text-slate-400">/ 4.00</span></p>
-            <p class="text-xs text-slate-500 mt-1">Akumulasi dari 27 indikator penilaian</p>
-          </div>
-
-          <div class="bg-emerald-50/80 rounded-2xl p-5 border border-emerald-200/80">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Kompetensi Terkuat</span>
-              <i class="fa-solid fa-trophy text-amber-500"></i>
-            </div>
-            <p class="font-display font-extrabold text-2xl text-uin-navy mt-2">Etika Profesi</p>
-            <p class="text-xs font-semibold text-emerald-800 mt-1">Skor Tertinggi: 3.37 / 4.00</p>
-          </div>
-
-          <div class="bg-amber-50/80 rounded-2xl p-5 border border-amber-200/80">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Area Perbaikan</span>
-              <i class="fa-solid fa-arrow-trend-up text-amber-600"></i>
-            </div>
-            <p class="font-display font-extrabold text-2xl text-uin-navy mt-2">Bahasa Asing</p>
-            <p class="text-xs font-semibold text-amber-800 mt-1">Skor: 2.74 / 4.00 (Fokus Penguatan 2026)</p>
-          </div>
-        </div>
-
-        <!-- Right Interactive Bar Chart of 9 Dimensions -->
-        <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200/90 shadow-soft flex flex-col justify-between">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-            <div>
-              <h3 class="font-display font-bold text-lg text-uin-navy">Distribusi Skor 9 Dimensi Kompetensi</h3>
-              <p class="text-xs text-slate-500">Skala penilaian 1.00 (Kurang) hingga 4.00 (Sangat Baik)</p>
-            </div>
-            <div class="flex items-center gap-3 text-xs">
-              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-uin-emerald"></span> Unggul (&ge; 3.15)</span>
-              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span> Baik (3.00–3.14)</span>
-              <span class="inline-flex items-center gap-1.5 text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Perbaikan (&lt; 3.00)</span>
-            </div>
-          </div>
-
-          <div id="competency-chart" class="space-y-3.5">
-            <!-- Bars rendered dynamically via JS -->
-          </div>
-
-          <div class="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Sumber: Instrumen Pelacakan Pengguna Lulusan FTK UIN STS Jambi</span>
-            <span class="font-semibold text-uin-emerald">Status Audit 11.7: Terlampir & Valid</span>
-          </div>
-        </div>
+      <!-- Quick Filter Pills -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span class="font-semibold text-slate-500">Akses Cepat:</span>
+        <button onclick="quickFilter('11.1')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 font-medium transition">11.1 Pedoman</button>
+        <button onclick="quickFilter('11.3')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 font-medium transition">11.3 Bukti Kuliah & 11 SOP</button>
+        <button onclick="quickFilter('11.4')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 font-medium transition">11.4 Skripsi & Plagiasi</button>
+        <button onclick="quickFilter('11.5')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 font-medium transition">11.5 Wisuda & Ijazah</button>
+        <button onclick="quickFilter('11.6')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 font-medium transition">11.6 Sertifikat LAMDIK</button>
+        <button onclick="quickFilter('11.7')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 font-medium transition">11.7 Survei Pengguna</button>
+        <button onclick="resetFilters()" class="px-2.5 py-1 rounded-lg text-rose-600 hover:bg-rose-50 font-semibold transition">Reset Filter</button>
       </div>
     </section>
 
-    <!-- ==================== SECTION 4: SIMULASI LAYANAN SPMI - KELUHAN PELANGGAN (ITEM 11.9) ==================== -->
-    <section id="layanan-spmi" class="space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-uin-emerald">
-            <i class="fa-solid fa-headset"></i> Bukti Audit Item 11.9 • Formulir FM/LPM/07/01
-          </span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-uin-navy mt-1">
-            SPMI — Pengelolaan Keluhan & Ketidaksesuaian Layanan
-          </h2>
-          <p class="text-sm text-slate-600 mt-1">
-            Standar LAMDIK 3.0 untuk peningkatan mutu berkelanjutan (PPEPP). Simulasikan pengiriman aduan atau lacak tiket secara langsung.
-          </p>
-        </div>
-
-        <!-- Tab Switcher: Buat Aduan vs Lacak Tiket -->
-        <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-sm self-start md:self-auto">
-          <button id="tab-buat-aduan" onclick="switchSpmiTab('aduan')" class="px-4 py-2 rounded-lg text-xs font-semibold bg-uin-emerald text-white flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-pen-to-square"></i> Buat Aduan
-          </button>
-          <button id="tab-lacak-tiket" onclick="switchSpmiTab('lacak')" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-uin-navy flex items-center gap-1.5 transition">
-            <i class="fa-solid fa-magnifying-glass"></i> Lacak Tiket (<span id="ticket-badge-count">2</span>)
-          </button>
-        </div>
-      </div>
-
-      <!-- SPMI Interactive Container -->
-      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-soft overflow-hidden">
-        <!-- Green Top Header matching PDF Page 12 -->
-        <div class="bg-uin-dark px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/30 flex items-center justify-center text-amber-300">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <div>
-              <h3 class="font-display font-bold text-sm sm:text-base">INTERESTED PARTIES FEEDBACK — FORMULIR FM/LPM/07/01</h3>
-              <p class="text-[11px] text-emerald-200">Identitas pelapor dilindungi & ditindaklanjuti oleh Gugus Jaminan Mutu (GJM)</p>
-            </div>
-          </div>
-          <span class="px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-emerald-200">
-            Standar LAMDIK 3.0
-          </span>
-        </div>
-
-        <!-- VIEW A: FORM BUAT ADUAN -->
-        <div id="spmi-view-aduan" class="p-6 sm:p-8">
-          <form id="spmi-complaint-form" onsubmit="submitComplaint(event)" class="space-y-5">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-uin-navy mb-1.5">Status Pelapor <span class="text-rose-500">*</span></label>
-                <select id="spmi-status" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald">
-                  <option value="Mahasiswa">Mahasiswa</option>
-                  <option value="Dosen">Dosen</option>
-                  <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
-                  <option value="Alumni / Pengguna Lulusan">Alumni / Pengguna Lulusan</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-uin-navy mb-1.5">Nama Lengkap <span class="text-rose-500">*</span></label>
-                <input type="text" id="spmi-nama" required placeholder="Contoh: Eriza Salsabila" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-uin-navy mb-1.5">NIM / NIP / No. Identitas <span class="text-rose-500">*</span></label>
-                <input type="text" id="spmi-nim" required placeholder="Contoh: 208180026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-uin-navy mb-1.5">Unit Tujuan / Terlapor <span class="text-rose-500">*</span></label>
-                <input type="text" id="spmi-unit" required placeholder="Contoh: Prodi Tadris Matematika / Tata Usaha FTK" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-uin-navy mb-1.5">Jenis Ketidaksesuaian <span class="text-rose-500">*</span></label>
-                <select id="spmi-jenis" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald">
-                  <option value="Layanan Akademik & Perkuliahan">Layanan Akademik & Perkuliahan</option>
-                  <option value="Sarana & Prasarana Laboratorium">Sarana & Prasarana Laboratorium</option>
-                  <option value="Administrasi Tugas Akhir & Munaqasah">Administrasi Tugas Akhir & Munaqasah</option>
-                  <option value="Layanan Kemahasiswaan & Umum">Layanan Kemahasiswaan & Umum</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-uin-navy mb-1.5">Judul / Ringkasan Keluhan <span class="text-rose-500">*</span></label>
-              <input type="text" id="spmi-judul" required placeholder="Ringkasan singkat keluhan atau saran perbaikan..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald" />
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold text-uin-navy mb-1.5">Uraian Ketidaksesuaian (Kronologi Detail) <span class="text-rose-500">*</span></label>
-              <textarea id="spmi-kronologi" rows="3" required placeholder="Jelaskan kronologi kejadian, waktu, dan dampak ketidaksesuaian secara jelas..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald"></textarea>
-            </div>
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-              <p class="text-xs text-slate-500">
-                <i class="fa-solid fa-lock text-uin-emerald mr-1"></i> Data terenkripsi dalam sistem audit GJM FTK UIN STS Jambi.
-              </p>
-              <button type="submit" class="px-6 py-3 rounded-xl bg-uin-emerald hover:bg-emerald-800 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition">
-                <i class="fa-solid fa-paper-plane"></i> Kirim Pengaduan & Dapatkan Kode Tiket
-              </button>
-            </div>
-          </form>
-
-          <!-- Generated Ticket Notification Box (Hidden until submitted) -->
-          <div id="ticket-success-box" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 animate-fade-up">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="space-y-1">
-                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                  <i class="fa-solid fa-circle-check text-uin-emerald"></i> Pengaduan Berhasil Direkam!
-                </span>
-                <p class="text-sm text-slate-700">Simpan kode tiket Anda untuk memantau tindak lanjut PPEPP:</p>
-                <div class="flex items-center gap-2 pt-1">
-                  <code id="generated-ticket-code" class="px-3 py-1.5 rounded-lg bg-white border border-emerald-300 font-mono font-extrabold text-base text-uin-navy">SPMI-2026-8841</code>
-                  <button onclick="copyTicketCode()" class="px-3 py-1.5 rounded-lg bg-uin-emerald text-white text-xs font-semibold hover:bg-emerald-800 transition">
-                    <i class="fa-regular fa-copy mr-1"></i> Salin Kode
-                  </button>
-                </div>
-              </div>
-              <button onclick="switchSpmiTab('lacak')" class="px-4 py-2.5 rounded-xl bg-uin-navy text-white text-xs font-semibold hover:bg-slate-800 transition self-start sm:self-center">
-                Lihat di Daftar Tiket <i class="fa-solid fa-arrow-right ml-1"></i>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- VIEW B: LACAK TIKET KELUHAN -->
-        <div id="spmi-view-lacak" class="hidden p-6 sm:p-8 space-y-5">
-          <div class="flex flex-col sm:flex-row gap-3">
-            <input type="text" id="ticket-search-input" oninput="renderTickets()" placeholder="Masukkan kode tiket (misal: SPMI-2025-014) atau judul keluhan..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-uin-emerald" />
-            <button onclick="switchSpmiTab('aduan')" class="px-4 py-2.5 rounded-xl bg-uin-emerald text-white text-xs font-semibold hover:bg-emerald-800 transition">
-              + Buat Aduan Baru
-            </button>
-          </div>
-
-          <div id="tickets-list-container" class="space-y-3">
-            <!-- Populated via JS -->
-          </div>
-        </div>
-      </div>
+    <!-- Main Audit Cards / Table Container -->
+    <section id="auditContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered dynamically via JavaScript -->
     </section>
 
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-uin-navy text-slate-300 border-t border-slate-800 mt-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-slate-800">
-        <div class="space-y-3">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl bg-uin-emerald flex items-center justify-center text-white">
-              <i class="fa-solid fa-square-root-variable"></i>
-            </div>
-            <div>
-              <h4 class="font-display font-bold text-white text-base">Prodi Tadris Matematika</h4>
-              <p class="text-xs text-slate-400">Fakultas Tarbiyah dan Keguruan</p>
-            </div>
-          </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            Universitas Islam Negeri Sulthan Thaha Saifuddin Jambi.<br />
-            Jl. Jambi - Ma. Bulian KM. 16 Simpang Sungai Duren, Kab. Muaro Jambi, Jambi 36361.
-          </p>
-        </div>
-
-        <div class="space-y-2 text-xs">
-          <h5 class="font-display font-bold text-white uppercase tracking-wider mb-3">Navigasi Klausul ISO 2025</h5>
-          <ul class="space-y-2">
-            <li><button onclick="openItemModal('11.1')" class="hover:text-emerald-300 transition">11.1 – 11.3 Kurikulum & Bukti Pembelajaran</button></li>
-            <li><button onclick="openItemModal('11.4')" class="hover:text-emerald-300 transition">11.4 – 11.5 Skripsi Munaqasah & Wisuda</button></li>
-            <li><button onclick="openItemModal('11.6')" class="hover:text-emerald-300 transition">11.6 Sertifikat Akreditasi LAMDIK Unggul</button></li>
-            <li><button onclick="openItemModal('11.8')" class="hover:text-emerald-300 transition">11.7 – 11.11 Survei, EDOM, SPMI, LED & LKPS</button></li>
-          </ul>
-        </div>
-
-        <div class="space-y-2 text-xs">
-          <h5 class="font-display font-bold text-white uppercase tracking-wider mb-3">Tautan Resmi Terintegrasi</h5>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">matematika.ftk.uinjambi.ac.id</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">Forlap PDDIKTI</span>
-            <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">LAMDIK 3.0</span>
-          </div>
-          <p class="text-[11px] text-slate-500 pt-2">
-            Portal Dokumentasi & Bukti Audit Mutu Internal ISO 2025.
-          </p>
-        </div>
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-8 mt-12 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div>
+        <p class="font-bold text-white">Program Studi Tadris Matematika — Fakultas Tarbiyah dan Keguruan</p>
+        <p class="mt-0.5">Universitas Islam Negeri Sulthan Thaha Saifuddin Jambi • Sistem Penjaminan Mutu Internal (SPMI)</p>
       </div>
-
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
-        <p>&copy; 2025–2026 Program Studi Tadris Matematika — UIN Sulthan Thaha Saifuddin Jambi.</p>
-        <p class="text-emerald-400 font-medium">Terdepan, Terdata, Terpercaya</p>
+      <div class="text-center sm:text-right">
+        <p>Akreditasi Program Studi: <span class="text-emerald-400 font-bold">UNGGUL (LAMDIK No. 586/SK/LAMDIK/AK/S/VI/2024)</span></p>
+        <p class="mt-0.5">Terintegrasi Google Drive Repository & Standar Audit ISO 2025</p>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== MODAL DETAIL BUKTI AUDIT ==================== -->
-  <div id="audit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-900/70 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-fade-up">
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: DETAIL KLAUSUL AUDIT (11.1 - 11.11)                          -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+      
       <!-- Modal Header -->
-      <div class="px-6 py-4 sm:py-5 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
-        <div class="flex items-center gap-3 min-w-0">
-          <span id="modal-code-badge" class="px-3 py-1.5 rounded-xl bg-uin-emerald text-white font-display font-extrabold text-sm shrink-0">
-            11.1
-          </span>
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <span id="modal-action-badge" class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">Lampirkan</span>
-              <span id="modal-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800">Lengkap</span>
-            </div>
-            <h3 id="modal-title" class="font-display font-extrabold text-lg sm:text-xl text-uin-navy mt-1 leading-snug">
-              Judul Item Audit
-            </h3>
+      <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalCodeBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-700 text-white">Kode 11.1</span>
+            <span id="modalActionBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold uppercase bg-emerald-100 text-emerald-800">TINDAKAN: LAMPIRKAN</span>
+            <span id="modalStatusBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-teal-100 text-teal-800">Lengkap</span>
           </div>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">Judul Klausul</h3>
         </div>
-        <button onclick="closeModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-uin-navy flex items-center justify-center shrink-0 transition">
-          <i class="fa-solid fa-xmark"></i>
+        <button onclick="closeDetailModal()" class="w-9 h-9 rounded-xl bg-white hover:bg-slate-200 border border-slate-200 text-slate-600 flex items-center justify-center font-bold transition shrink-0">
+          ✕
         </button>
       </div>
 
-      <!-- Modal Body (Scrollable) -->
-      <div id="modal-body" class="p-6 overflow-y-auto space-y-6 text-sm text-slate-700 flex-1">
-        <!-- Dynamic Content Inserted Here -->
+      <!-- Modal Body -->
+      <div id="modalBody" class="p-6 overflow-y-auto space-y-6 flex-1">
+        <!-- Dynamic Content -->
       </div>
 
       <!-- Modal Footer -->
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
         <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-          <input type="checkbox" id="modal-verify-checkbox" onchange="toggleVerifyCurrentModal()" class="w-4 h-4 rounded text-uin-emerald focus:ring-uin-emerald border-slate-300" />
-          <span class="text-xs font-bold text-uin-navy">Tandai item ini telah diverifikasi Auditor</span>
+          <input type="checkbox" id="modalVerifyCheckbox" onchange="toggleCurrentItemVerify()" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300" />
+          <span class="text-xs sm:text-sm font-bold text-slate-700">Tandai item ini telah diverifikasi Auditor</span>
         </label>
 
-        <div class="flex items-center gap-2">
-          <button onclick="simulateDownloadBundle()" class="px-4 py-2 rounded-xl bg-uin-emerald hover:bg-emerald-800 text-white text-xs font-semibold flex items-center gap-2 transition">
-            <i class="fa-solid fa-download"></i> Unduh Bundel PDF
+        <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+          <button id="modalDownloadBundleBtn" onclick="downloadCurrentBundle()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-sm transition">
+            <span>⬇️</span>
+            <span>Unduh Bundel PDF</span>
           </button>
-          <button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700 transition">
+          <button onclick="closeDetailModal()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold transition">
             Tutup
           </button>
         </div>
@@ -866,865 +289,933 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL REKAP AUDIT ==================== -->
-  <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
-    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden animate-fade-up">
-      <div class="px-6 py-5 bg-uin-navy text-white flex items-center justify-between">
-        <div>
-          <h3 class="font-display font-bold text-lg">Checklist Verifikasi Auditor ISO 2025</h3>
-          <p class="text-xs text-slate-300">Prodi Tadris Matematika — FTK UIN STS Jambi</p>
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PRATINJAU DOKUMEN GOOGLE DRIVE / PDF VIEWER                  -->
+  <!-- ===================================================================== -->
+  <div id="docPreviewModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-2 sm:p-5">
+    <div class="bg-white rounded-2xl w-full max-w-6xl h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-700">
+      <!-- Viewer Topbar -->
+      <div class="px-4 sm:px-6 py-3 bg-slate-900 text-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500 text-slate-950 shrink-0">PRATINJAU DOKUMEN</span>
+          <h4 id="previewDocTitle" class="text-xs sm:text-sm font-bold truncate text-slate-100">Memuat Dokumen...</h4>
         </div>
-        <button onclick="closeSummaryModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="previewDownloadDirectBtn" href="#" target="_blank" rel="noopener"
+             class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition">
+            <span>⬇️</span>
+            <span class="hidden sm:inline">Unduh File</span>
+          </a>
+          <a id="previewOpenNewTabBtn" href="#" target="_blank" rel="noopener"
+             class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition">
+            Buka Tab Baru ↗
+          </a>
+          <button onclick="closeDocPreview()"
+                  class="w-8 h-8 rounded-lg bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center font-bold transition">
+            ✕
+          </button>
+        </div>
       </div>
-      <div id="summary-modal-list" class="p-6 max-h-[65vh] overflow-y-auto divide-y divide-slate-100">
-        <!-- Populated by JS -->
-      </div>
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-        <button onclick="resetChecklist()" class="text-xs font-semibold text-rose-600 hover:underline">Reset Checklist Default</button>
-        <button onclick="closeSummaryModal()" class="px-5 py-2 rounded-xl bg-uin-emerald text-white text-xs font-semibold">Selesai</button>
+
+      <!-- Iframe Container -->
+      <div class="flex-1 bg-slate-200 relative">
+        <div id="previewLoader" class="absolute inset-0 flex flex-col items-center justify-center text-slate-600 gap-2 pointer-events-none">
+          <div class="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+          <span class="text-xs font-semibold">Memuat pratinjau Google Drive...</span>
+        </div>
+        <iframe id="previewDocFrame" src="" onload="document.getElementById('previewLoader').style.display='none'" class="relative z-10 w-full h-full border-0" allow="autoplay"></iframe>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-2xl bg-uin-navy text-white text-xs font-semibold shadow-xl border border-slate-700 animate-fade-up">
-    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
-    <span id="toast-message">Pesan notifikasi</span>
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: SIMULASI SPMI KELUHAN PELANGGAN (KODE 11.9)                  -->
+  <!-- ===================================================================== -->
+  <div id="spmiModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+      <div class="px-6 py-4 bg-emerald-900 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Formulir FM/LPM/07/01 • Standar LAMDIK 3.0</span>
+          <h3 class="text-lg font-extrabold">SPMI — Keluhan & Ketidaksesuaian Layanan</h3>
+        </div>
+        <button onclick="closeSpmiModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <form id="spmiForm" onsubmit="submitSpmiTicket(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status Pelapor *</label>
+              <select id="spmiRole" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Mahasiswa">Mahasiswa</option>
+                <option value="Dosen">Dosen</option>
+                <option value="Tenaga Kependidikan">Tenaga Kependidikan</option>
+                <option value="Alumni / Pengguna Lulusan">Alumni / Pengguna Lulusan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+              <input type="text" id="spmiName" required placeholder="Nama Anda" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">NIM / NIP / No. Identitas *</label>
+              <input type="text" id="spmiId" required placeholder="Contoh: 208180026" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Ketidaksesuaian *</label>
+              <select id="spmiType" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                <option value="Layanan Akademik & Perkuliahan">Layanan Akademik & Perkuliahan</option>
+                <option value="Sarana & Prasarana Laboratorium">Sarana & Prasarana Laboratorium</option>
+                <option value="Administrasi Tugas Akhir & Sidang">Administrasi Tugas Akhir & Sidang</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Ringkasan Keluhan *</label>
+            <input type="text" id="spmiSubject" required placeholder="Ringkasan singkat keluhan Anda..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Uraian Ketidaksesuaian (Kronologi Detail) *</label>
+            <textarea id="spmiDesc" rows="3" required placeholder="Jelaskan kronologi kejadian, waktu, dan dampak..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-sm shadow-sm transition">
+            🚀 Kirim Pengaduan & Dapatkan Kode Tiket
+          </button>
+        </form>
+
+        <div id="spmiTicketResult" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+          <div class="text-xs font-bold text-emerald-800">✅ Pengaduan Berhasil Tercatat (PPEPP)</div>
+          <p class="text-sm text-slate-700">Kode Tiket Anda: <span id="generatedTicketCode" class="font-mono font-extrabold text-emerald-700 bg-white px-2 py-0.5 rounded border border-emerald-200"></span></p>
+          <p class="text-xs text-slate-500">Status saat ini: <span class="font-semibold text-amber-700">Menunggu Tindak Lanjut Gugus Jaminan Mutu (GJM)</span></p>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT DATA & LOGIKA GOOGLE DRIVE                                 -->
+  <!-- ===================================================================== -->
   <script>
-    // 1. MASTER DATA: 11 KLAUSUL BUKTI AUDIT ISO 2025 (11.1 - 11.11)
-    const auditItems = [
+    // =========================================================================
+    // === PENGATURAN LINK GOOGLE DRIVE BUKTI AUDIT (SILAKAN ISI DI SINI) ===
+    // =========================================================================
+    // Petunjuk Pengisian:
+    // 1. Buka file di Google Drive -> Klik Bagikan (Share) -> Ubah akses ke
+    //    "Siapa saja yang memiliki link" (Anyone with the link).
+    // 2. Salin link Google Drive Anda dan tempelkan di dalam tanda kutip "".
+    //    Contoh: "https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing"
+    //    (Bisa juga berupa link folder Google Drive: "https://drive.google.com/drive/folders/1AbCd...")
+    // =========================================================================
+    const GOOGLE_DRIVE_LINKS = {
+      "11.1": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.1
+        dokumen: [
+          "https://drive.google.com/open?id=1bGVnu1SSoCfPSeGR13DwvUPxrSR1Hb3P&usp=drive_copy", // 1. PANDUAN PENYUSUNAN KURIKULUM PENDIDIKAN TINGGI.pdf
+          "https://drive.google.com/open?id=1ttOs4H-fG7IZj9LcGe6gf7vA8dySluEU&usp=drive_copy", // 2. Permendiktisaintek-No-10--2026 Penjaminan Mutu PT (Cabut no 39).pdf
+          "https://drive.google.com/open?id=1zw7RjQ9cg-2OPPBKJKQmPpF5WFhAq7CJ&usp=drive_copy", // 3. permendiktisaintek-no-39-tahun-2025 - Penjaminan Mutu PT.pdf
+          "https://matematika.ftk.uinjambi.ac.id/kalender-akademik-2026/"  // 4. Kalender akademik
+        ]
+      },
+      "11.2": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.2
+        dokumen: [
+          "", // a. Dokumen Kurikulum OBE Tadris Matematika Tahun 2026
+          ""  // b. Berita Acara / Bukti Review & Perubahan Kurikulum
+        ]
+      },
+      "11.3": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.3
+        dokumen: [
+          "", // a. Silabus Mata Kuliah
+          "", // b. Rencana Pembelajaran Semester (RPS)
+          "", // c. Daftar Hadir Perkuliahan
+          "", // d. Jurnal Pembelajaran
+          "", // e. Kontrak Belajar
+          "", // f. Materi Pembelajaran
+          "", // g. Soal Ujian UTS, UAS & Kuis
+          "", // h. Bundel 11 Pedoman Praktikum & SOP Lab Matematika
+          ""  // i. Bukti Penilaian Pembelajaran Mahasiswa
+        ]
+      },
+      "11.4": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.4 (Eriza Salsabila)
+        dokumen: [
+          "", // a-b. Daftar Mahasiswa Skripsi & SK Pembimbing/Penguji
+          "", // c. Buku Panduan Penulisan Skripsi FTK
+          "", // d. Kartu Bimbingan Skripsi (Pembimbing I & II) & Persetujuan Munaqasah
+          "", // e. Sampul Judul Skripsi Eriza Salsabila (NIM 208180026)
+          "", // f-g. Surat Keterangan Bebas Plagiasi & Kebijakan Toleransi Maks 25% (SK Rektor 1669/2020)
+          "", // h. Berita Acara & Penilaian Hasil Sidang Munaqasyah (Nilai 78,12 / B+)
+          ""  // i. Ceklist Pemenuhan Persyaratan Agenda Sidang Munaqasah (320 Data)
+        ]
+      },
+      "11.5": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.5 (Wisuda & Ijazah)
+        dokumen: [
+          "", // a. Dokumentasi Foto Prosesi Wisuda (Map 452 FTK) & Album Yudisium
+          "", // b. 5 Bukti Pemenuhan Persyaratan Wisuda (Yudisium, Daring, SKL ber-PIN, Penyerahan Skripsi, Exit Survey)
+          "", // c. Bukti Pelaporan Kelulusan pada Forlap PDDIKTI
+          ""  // d. Ijazah Nasional (No. 201016842022025100043) & Transkrip Nilai Eriza Salsabila, S.Pd.
+        ]
+      },
+      "11.6": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.6
+        dokumen: [
+          "", // a. Sertifikat Akreditasi UNGGUL LAMDIK (No. 586/SK/LAMDIK/AK/S/VI/2024)
+          ""  // b. SK Akreditasi Perguruan Tinggi BAN-PT (No. 2237/SK/BAN-PT/AK/PT/XII/2024)
+        ]
+      },
+      "11.7": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.7
+        dokumen: [
+          "", // a. Laporan Hasil Survei Kepuasan Pengguna Lulusan FTK (493 Responden, 334 Institusi)
+          ""  // b. Dashboard Visualisasi 9 Dimensi Kompetensi & 27 Indikator
+        ]
+      },
+      "11.8": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.8
+        dokumen: [
+          "", // 1. Laporan Hasil EDOM Semester Genap 2024/2025
+          "", // 2. Laporan Hasil EDOM Semester Ganjil 2025/2026
+          ""  // 3. Laporan Hasil EDOM Semester Genap 2025/2026
+        ]
+      },
+      "11.9": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.9
+        dokumen: [
+          "", // a. Formulir SPMI Keluhan Pelanggan (FM/LPM/07/01 Standar LAMDIK 3.0)
+          ""  // b. Log Penanganan Komplain & Tindak Lanjut PPEPP Interested Parties
+        ]
+      },
+      "11.10": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.10
+        dokumen: [
+          ""  // a. Draf Laporan Evaluasi Diri (LED) Persiapan Siklus 2028
+        ]
+      },
+      "11.11": {
+        bundel: "", // Link Bundel PDF/Folder Lengkap Kode 11.11
+        dokumen: [
+          ""  // a. Laporan Kinerja Program Studi (LKPS) Tadris Matematika Tahun 2023
+        ]
+      }
+    };
+
+    // =========================================================================
+    // DATA MASTER KLAUSUL AUDIT ISO 2025 (11.1 - 11.11)
+    // =========================================================================
+    const AUDIT_DATA = [
       {
-        code: '11.1',
-        category: 'kurikulum',
-        categoryLabel: 'Kurikulum & Pembelajaran',
-        title: 'Pedoman Kurikulum & Kalender Akademik',
-        action: 'Lampirkan',
-        status: 'lengkap',
-        statusText: 'Lengkap (4 Dokumen)',
-        icon: 'fa-book-bookmark',
-        summary: 'Lampiran regulasi nasional penyusunan kurikulum pendidikan tinggi, Permendiktisaintek penjaminan mutu PT, serta kalender akademik resmi.',
-        keywords: '11.1 pedoman kurikulum kalender akademik permendiktisaintek 10 2026 39 2025 panduan penyusunan',
-        documents: [
-          { name: '1. PANDUAN PENYUSUNAN KURIKULUM PENDIDIKAN TINGGI.pdf', type: 'PDF Regulasi', note: 'Acuan nasional struktur kurikulum PT' },
-          { name: '2. Permendiktisaintek-No-10--2026 Penjaminan Mutu PT (Cabut no 39).pdf', type: 'PDF Peraturan', note: 'Regulasi penjaminan mutu terbaru 2026' },
-          { name: '3. permendiktisaintek-no-39-tahun-2025 - Penjaminan Mutu PT.pdf', type: 'PDF Peraturan', note: 'Regulasi penjaminan mutu tahun 2025' },
-          { name: '4. Kalender Akademik UIN Sulthan Thaha Saifuddin Jambi', type: 'PDF Jadwal', note: 'Jadwal perkuliahan, UTS, UAS & Wisuda' }
+        code: "11.1",
+        action: "Lampirkan",
+        category: "Kurikulum",
+        status: "Lengkap",
+        title: "Pedoman Kurikulum & Kalender Akademik",
+        summary: "Dokumen regulasi penyusunan kurikulum pendidikan tinggi, Permendiktisaintek penjaminan mutu PT, dan kalender akademik berjalan.",
+        docs: [
+          { tag: "REGULASI", name: "1. Panduan Penyusunan Kurikulum Pendidikan Tinggi.pdf", meta: "Pedoman Nasional Dikti" },
+          { tag: "PERMENDIKTISAINTEK", name: "2. Permendiktisaintek No. 10 Tahun 2026 — Penjaminan Mutu PT", meta: "Mencabut Permendiktisaintek No. 39 Tahun 2025" },
+          { tag: "PERMENDIKTISAINTEK", name: "3. Permendiktisaintek No. 39 Tahun 2025 — Penjaminan Mutu PT", meta: "Referensi Regulasi Sebelumnya" },
+          { tag: "KALENDER", name: "4. Kalender Akademik UIN Sulthan Thaha Saifuddin Jambi", meta: "Jadwal Perkuliahan, UTS, UAS & Yudisium" }
         ]
       },
       {
-        code: '11.2',
-        category: 'kurikulum',
-        categoryLabel: 'Kurikulum & Pembelajaran',
-        title: 'Kurikulum Saat Ini & Bukti Perubahan / Review',
-        action: 'Lampirkan',
-        status: 'proses',
-        statusText: 'Sedang Dalam Proses Perubahan',
-        icon: 'fa-arrows-rotate',
-        summary: 'Dokumen Kurikulum Outcome Based Education (OBE) dengan Hak Belajar di Luar Program Studi Prodi Tadris Matematika Tahun 2026.',
-        keywords: '11.2 kurikulum obe outcome based education hak belajar luar prodi 2026 perubahan review',
-        highlightNote: 'Status Audit: Sedang dalam proses pemutakhiran/perubahan menuju implementasi penuh Kurikulum OBE Tahun 2026.',
-        documents: [
-          { name: 'Dokumen Kurikulum OBE dengan Hak Belajar di Luar Program Studi (Tahun 2026)', type: 'Draft Final OBE', note: 'Disusun oleh Prodi Tadris Matematika FTK UIN STS Jambi' },
-          { name: 'Portal Resmi Kurikulum: www.matematika.ftk.uinjambi.ac.id', type: 'Tautan Web', note: 'Publikasi digital struktur mata kuliah & CPL' }
+        code: "11.2",
+        action: "Lampirkan",
+        category: "Kurikulum",
+        status: "Dalam Proses",
+        title: "Kurikulum OBE Berjalan & Bukti Review/Perubahan",
+        summary: "Dokumen Kurikulum Outcome Based Education (OBE) dengan Hak Belajar di Luar Program Studi Tadris Matematika Tahun 2026 (sedang dalam proses perubahan/review).",
+        highlightBox: {
+          badge: "DOKUMEN KURIKULUM OBE 2026",
+          title: "Kurikulum Outcome Based Education (OBE) dengan Hak Belajar di Luar Prodi",
+          details: [
+            "Penyusun: Prodi Tadris Matematika, FTK UIN STS Jambi",
+            "Tahun Penyusunan: 2026 • Status: Sedang dalam proses perubahan/peninjauan",
+            "Portal Resmi: www.matematika.ftk.uinjambi.ac.id"
+          ]
+        },
+        docs: [
+          { tag: "KURIKULUM OBE", name: "a. Dokumen Kurikulum OBE Prodi Tadris Matematika Tahun 2026", meta: "Dengan Hak Belajar di Luar Program Studi" },
+          { tag: "REVIEW KURIKULUM", name: "b. Bukti Proses Perubahan & Peninjauan Kurikulum", meta: "Notulensi Lokakarya & Draf Revisi Kurikulum" }
         ]
       },
       {
-        code: '11.3',
-        category: 'kurikulum',
-        categoryLabel: 'Kurikulum & Pembelajaran',
-        title: 'Bukti Pembelajaran yang Sudah Selesai & 11 Pedoman Praktikum',
-        action: 'Siapkan',
-        status: 'lengkap',
-        statusText: 'Lengkap (9 Komponen + 11 SOP)',
-        icon: 'fa-chalkboard-user',
-        summary: 'Perangkat pembelajaran lengkap mulai dari Silabus, RPS, daftar hadir, jurnal, kontrak belajar, soal UTS/UAS, penilaian, hingga 11 pedoman praktikum & SOP.',
-        keywords: '11.3 silabus rps daftar hadir jurnal kontrak belajar materi uts uas kuis praktikum lab micro teaching alat peraga pom qm excel geogebra tora kalkulus ipd penilaian',
-        practikumList: [
-          '1) Pedoman Penggunaan Laboratorium Matematika',
-          '2) SOP Micro Teaching',
-          '3) SOP Alat Peraga dan Workshop',
-          '4) Modul Praktikum POM QM',
-          '5) Modul Mengolah Data dengan Excel',
-          '6) Modul Praktikum Geogebra (Dasar)',
-          '7) Modul Praktikum Geogebra (Lanjutan)',
-          '8) Modul Geogebra untuk Geometri Ruang',
-          '9) Modul Praktikum POM QM dan TORA',
-          '10) Modul Praktikum Kalkulus Dasar',
-          '11) Modul IPD Penelitian Pengembangan'
+        code: "11.3",
+        action: "Siapkan",
+        category: "Pembelajaran",
+        status: "Lengkap",
+        title: "Bukti Pembelajaran Selesai & 11 Pedoman Praktikum",
+        summary: "Perangkat perkuliahan lengkap (a–i) untuk sampel mata kuliah setiap program studi beserta 11 pedoman praktikum dan SOP laboratorium.",
+        praktikumList: [
+          "1) Pedoman Penggunaan Laboratorium Matematika",
+          "2) SOP Micro Teaching",
+          "3) SOP Alat Peraga dan Workshop",
+          "4) Pedoman Praktikum POM QM",
+          "5) Mengolah Data dengan Excel",
+          "6) Modul Praktikum Geogebra",
+          "7) Modul Geogebra Lanjutan",
+          "8) Geogebra untuk Geometri Ruang",
+          "9) Praktikum POM QM dan TORA",
+          "10) Praktikum Kalkulus Dasar",
+          "11) IPD Penelitian Pengembangan"
         ],
-        documents: [
-          { name: 'a. Silabus Mata Kuliah', type: 'Perangkat Ajar', note: 'Sampel mata kuliah Prodi Tadris Matematika' },
-          { name: 'b. Rencana Pembelajaran Semester (RPS)', type: 'Perangkat Ajar', note: 'Berbasis Outcome Based Education (OBE)' },
-          { name: 'c. Daftar Hadir Perkuliahan', type: 'Rekam Akademik', note: 'Rekapitulasi presensi dosen & mahasiswa (16 pertemuan)' },
-          { name: 'd. Jurnal Pembelajaran', type: 'Rekam Akademik', note: 'Berita acara materi perkuliahan tiap pertemuan' },
-          { name: 'e. Kontrak Belajar', type: 'Dokumen Kelas', note: 'Kesepakatan bobot penilaian & tata tertib perkuliahan' },
-          { name: 'f. Materi Pembelajaran', type: 'Bahan Ajar', note: 'Slide presentasi, modul, dan referensi ajar' },
-          { name: 'g. Soal Ujian UTS, UAS, dan Kuis', type: 'Evaluasi', note: 'Naskah soal tervalidasi sesuai CPMK' },
-          { name: 'h. 11 Pedoman Praktikum & SOP Laboratorium', type: '11 Dokumen SOP', note: 'Tercantum pada daftar rincian di bawah' },
-          { name: 'i. Bukti Penilaian Pembelajaran (UTS, UAS, Praktikum, Tugas)', type: 'Rekap Nilai', note: 'Daftar nilai akhir mahasiswa per mata kuliah' }
+        docs: [
+          { tag: "PERANGKAT", name: "a. Silabus Mata Kuliah", meta: "Sampel Mata Kuliah Prodi Tadris Matematika" },
+          { tag: "PERANGKAT", name: "b. Rencana Pembelajaran Semester (RPS)", meta: "Berbasis Capaian Pembelajaran Lulusan (OBE)" },
+          { tag: "ADMINISTRASI", name: "c. Daftar Hadir Perkuliahan", meta: "Rekap Presensi Dosen & Mahasiswa" },
+          { tag: "ADMINISTRASI", name: "d. Jurnal Pembelajaran", meta: "Catatan Realisasi Materi Pertemuan" },
+          { tag: "ADMINISTRASI", name: "e. Kontrak Belajar", meta: "Kesepakatan Perkuliahan & Bobot Penilaian" },
+          { tag: "BAHAN AJAR", name: "f. Materi Pembelajaran", meta: "Modul, Slide Presentasi & Bahan Ajar" },
+          { tag: "EVALUASI", name: "g. Soal Ujian UTS, UAS & Kuis", meta: "Naskah Soal Tervalidasi" },
+          { tag: "PRAKTIKUM", name: "h. Bundel 11 Pedoman Praktikum & SOP Lab", meta: "Lab Matematika, Micro Teaching, Geogebra, POM QM, TORA, dll." },
+          { tag: "NILAI", name: "i. Bukti Penilaian Pembelajaran Mahasiswa", meta: "Rekap Nilai UTS, UAS, Praktikum & Tugas" }
         ]
       },
       {
-        code: '11.4',
-        category: 'tugas-akhir',
-        categoryLabel: 'Tugas Akhir & Wisuda',
-        title: 'Tugas Akhir / Skripsi (Studi Kasus: Eriza Salsabila)',
-        action: 'Siapkan',
-        status: 'lengkap',
-        statusText: 'Lengkap (9 Berkas A–I)',
-        icon: 'fa-book-open-reader',
-        summary: 'Dokumentasi menyeluruh proses skripsi mahasiswa lulusan Eriza Salsabila (NIM 208180026) mulai dari pembimbingan, cek plagiasi (21%), hingga Berita Acara Munaqasah.',
-        keywords: '11.4 skripsi munaqasah eriza salsabila 208180026 growth fixed mindset nurul falah martinis yamin ainun mardia rosi widia yusmarni tia agnesa fitri kumala ali murtadlo plagiasi 25%',
-        caseStudyType: 'skripsi',
-        documents: [
-          { name: 'a. Identitas Mahasiswa Skripsi: Eriza Salsabila (NIM 208180026)', type: 'Data Mahasiswa', note: 'Semester 14 • TA 2024/2025' },
-          { name: 'b. Surat Penunjukan Dosen Pembimbing & Tim Penguji Sidang', type: 'SK Dekan', note: '7 Dosen Tim Pembimbing & Penguji Munaqasah' },
-          { name: 'c. Buku Panduan Penulisan Skripsi FTK UIN STS Jambi', type: 'Pedoman', note: 'Acuan tata tulis & etika ilmiah' },
-          { name: 'd. Kartu Bimbingan Skripsi (Pembimbing I & II + Persetujuan Sidang)', type: 'Log Bimbingan', note: '12 kali bimbingan (Agustus 2022 – Juli 2025) • ACC Sidang' },
-          { name: 'e. Sampul Judul Skripsi: "Growth dan Fixed Mindset Siswa dalam Pembelajaran Matematika di MTs Nurul Falah Kota Jambi"', type: 'Sampul Skripsi', note: 'Tahun 2025' },
-          { name: 'f. Surat Keterangan Bebas Plagiasi (No. B.13.TN.313/PP.00.9/11/2025)', type: 'Cek Plagiasi', note: 'Similarity Index: 21% (Memenuhi syarat ≤ 25%)' },
-          { name: 'g. Plagiasi Policy: Keputusan Rektor No. 1669 Tahun 2020 Pasal 13', type: 'Kebijakan', note: 'Batas toleransi maksimal 25% tanpa daftar pustaka' },
-          { name: 'h. Berita Acara Ujian Skripsi (Kode Dok: Un.15/B.II/AK/27 • FM/AK/27/03)', type: 'Hasil Sidang', note: 'Tanggal 7 Agustus 2025 • Nilai 78,12 (B+) • IPK 3,61' },
-          { name: 'i. Ceklist Persyaratan Agenda Sidang Munaqasah (1 dari 320 data)', type: 'Verifikasi Sistem', note: 'Pas Photo, KTM, Slip UKT, SK Layak, Kompre, Bebas Pustaka' }
+        code: "11.4",
+        action: "Siapkan",
+        category: "Tugas Akhir & Wisuda",
+        status: "Lengkap",
+        title: "Bukti Tugas Akhir / Skripsi, Plagiasi & Sidang Munaqasyah",
+        summary: "Sampel lengkap proses skripsi hingga sidang munaqasyah atas nama Eriza Salsabila (NIM 208180026) beserta kebijakan plagiasi maksimal 25%.",
+        highlightBox: {
+          badge: "SAMPEL SKRIPSI & SIDANG MUNAQASYAH",
+          title: "Eriza Salsabila (NIM: 208180026) — Nilai Sidang: 78,12 (B+) • IPK 3,61",
+          details: [
+            "Judul: Growth dan Fixed Mindset Siswa dalam Pembelajaran Matematika di MTs Nurul Falah Kota Jambi",
+            "Pembimbing I: Prof. Dr. H. Martinis Yamin, M.Pd. • Pembimbing II: Ainun Mardia, S.Pd., M.Sc.",
+            "Tim Penguji (7 Agustus 2025): Rosi Widia Asiani, S.Pd., M.Sc. (Ketua), Fitri Kumala Dewi, M.Pd. (Sekretaris), Dr. Yusmami, M.Pd. (Penguji I), Tia Agnesa, S.Pd., M.Pd. (Penguji II)",
+            "Kebijakan Plagiasi: Maksimal 25% (SK Rektor UIN STS Jambi No. 1669 Tahun 2020 Pasal 13)"
+          ]
+        },
+        docs: [
+          { tag: "DATA & SK", name: "a–b. Daftar Mahasiswa Skripsi & SK Pembimbing/Penguji", meta: "Formulir FM/AK/27/03 • Tim Penguji Munaqasyah" },
+          { tag: "PANDUAN", name: "c. Buku Panduan Penulisan Skripsi FTK", meta: "Termasuk Ketentuan Plagiasi Halaman 10" },
+          { tag: "BIMBINGAN", name: "d. Kartu Bimbingan Skripsi & Persetujuan Ujian Munaqasah", meta: "12x Bimbingan Pembimbing I & 12x Pembimbing II (ACC Juli 2025)" },
+          { tag: "NASKAH", name: "e. Sampul Judul Skripsi Eriza Salsabila", meta: "NIM 208180026 • Prodi Tadris Matematika" },
+          { tag: "PLAGIASI", name: "f–g. Bukti Cek Plagiasi & Kebijakan Toleransi Maks. 25%", meta: "Keputusan Rektor No. 1669 Tahun 2020" },
+          { tag: "SIDANG", name: "h. Berita Acara & Penilaian Hasil Ujian Skripsi", meta: "Tanggal 7 Agustus 2025 • Yudisium Sangat Memuaskan" },
+          { tag: "SYARAT SIDANG", name: "i. Ceklist Persyaratan Agenda Sidang Munaqasah", meta: "Pas Photo, KTM, Slip UKT, SK Layak, Nilai Kompre, Bebas Pustaka (320 Data)" }
         ]
       },
       {
-        code: '11.5',
-        category: 'tugas-akhir',
-        categoryLabel: 'Tugas Akhir & Wisuda',
-        title: 'Bukti Kegiatan Wisuda, PDDIKTI & Ijazah Nasional',
-        action: 'Siapkan',
-        status: 'lengkap',
-        statusText: 'Lengkap (4 Berkas A–D)',
-        icon: 'fa-graduation-cap',
-        summary: 'Bukti dokumentasi prosesi wisuda, 5 persyaratan wisuda, pelaporan kelulusan di Forlap PDDIKTI, dan Ijazah Nasional atas nama Eriza Salsabila, S.Pd.',
-        keywords: '11.5 wisuda yudisium pddikti ijazah nasional 201016842022025100043 eriza salsabila kasful anwar fadlilah skl pin exit survey penyerahan skripsi',
-        caseStudyType: 'wisuda',
-        documents: [
-          { name: 'a. Dokumentasi Foto Prosesi Wisuda & Album Yudisium FTK', type: 'Dokumentasi', note: 'Nomor Map Wisuda 452 FTK • Predikat Amat Baik (IPK 3.61)' },
-          { name: 'b. 5 Bukti Pemenuhan Persyaratan Wisuda', type: 'Syarat Wisuda', note: '1) Yudisium, 2) Daftar Daring, 3) SKL ber-PIN, 4) Bukti Serah Skripsi, 5) Exit Survey S1' },
-          { name: 'c. Bukti Pelaporan Kelulusan pada Forlap PDDIKTI', type: 'Database Nasional', note: 'Status Terakhir: Lulus-2024/2025 Genap (Masuk 9 April 2018)' },
-          { name: 'd. Ijazah Nasional (No. 201016842022025100043) & Transkrip Nilai', type: 'Dokumen Kelulusan', note: 'Gelar S.Pd. • Terbit 28 Nov 2025 • TTD Rektor & Dekan' }
+        code: "11.5",
+        action: "Siapkan",
+        category: "Tugas Akhir & Wisuda",
+        status: "Lengkap",
+        title: "Bukti Kegiatan Wisuda, PDDIKTI & Ijazah Nasional",
+        summary: "Bukti dokumentasi prosesi wisuda, 5 persyaratan wisuda, pelaporan kelulusan di Forlap PDDIKTI, dan Ijazah Nasional atas nama Eriza Salsabila, S.Pd.",
+        highlightBox: {
+          badge: "SERTIFIKAT IJAZAH NASIONAL • S.PD.",
+          title: "No. Ijazah Nasional: 201016842022025100043 (Map Wisuda: 452 FTK)",
+          details: [
+            "NIK: 1571071502000101 • TTL: Jambi, 15 Februari 2000",
+            "Tanggal Lulus: 07 Agustus 2025 • Tanggal Terbit Ijazah: 28 November 2025",
+            "Penandatangan: Prof. Dr. H. Kasful Anwar, M.Pd. (Rektor) & Dr. Hj. Fadlilah, M.Pd. (Dekan FTK)",
+            "Status Forlap PDDIKTI: Lulus-2024/2025 Genap (Tanggal Masuk: 9 April 2018)"
+          ]
+        },
+        docs: [
+          { tag: "DOKUMENTASI", name: "a. Dokumentasi Foto Prosesi Wisuda & Album Yudisium FTK", meta: "Nomor Map Wisuda 452 FTK • Predikat Amat Baik (IPK 3.61)" },
+          { tag: "SYARAT WISUDA", name: "b. 5 Bukti Pemenuhan Persyaratan Wisuda", meta: "1) Yudisium, 2) Daftar Daring, 3) SKL ber-PIN, 4) Penyerahan Skripsi, 5) Exit Survey S1" },
+          { tag: "DATABASE NASIONAL", name: "c. Bukti Pelaporan Kelulusan pada Forlap PDDIKTI", meta: "Status Terakhir: Lulus-2024/2025 Genap" },
+          { tag: "DOKUMEN KELULUSAN", name: "d. Ijazah Nasional (No. 201016842022025100043) & Transkrip Nilai", meta: "Gelar Sarjana Pendidikan (S.Pd.) • SK BAN-PT 2237/SK/BAN-PT/AK/PT/XII/2024" }
         ]
       },
       {
-        code: '11.6',
-        category: 'mutu',
-        categoryLabel: 'Mutu, Survei & Akreditasi',
-        title: 'Sertifikat Akreditasi Program Studi (LAMDIK UNGGUL)',
-        action: 'Siapkan',
-        status: 'lengkap',
-        statusText: 'Terakreditasi UNGGUL',
-        icon: 'fa-certificate',
-        summary: 'Sertifikat resmi Lembaga Akreditasi Mandiri Kependidikan (LAMDIK) dengan peringkat UNGGUL berlaku hingga 12 Maret 2029.',
-        keywords: '11.6 sertifikat akreditasi lamdik ban-pt unggul 586 002280 muchlas samani 2024 2029',
-        documents: [
-          { name: 'Sertifikat Akreditasi LAMDIK Nomor: 002280 (Peringkat UNGGUL)', type: 'Sertifikat Resmi', note: 'Keputusan LAMDIK No. 586/SK/LAMDIK/AK/S/VI/2024' },
-          { name: 'Masa Berlaku Akreditasi: 13 Maret 2024 s.d. 12 Maret 2029', type: 'Masa Berlaku', note: 'Ditandatangani Elektronik oleh Prof. Dr. Muchlas Samani (Ketua Umum LAMDIK)' },
-          { name: 'SK Akreditasi Institusi BAN-PT: 2237/SK/BAN-PT/AK/PT/XII/2024', type: 'Referensi Institusi', note: 'Peringkat Akreditasi Perguruan Tinggi: Unggul' }
+        code: "11.6",
+        action: "Siapkan",
+        category: "Mutu & Akreditasi",
+        status: "Lengkap",
+        title: "Sertifikat Akreditasi Unggul LAMDIK & BAN-PT",
+        summary: "Sertifikat resmi peringkat akreditasi UNGGUL Program Studi Tadris Matematika dari Lembaga Akreditasi Mandiri Kependidikan (LAMDIK).",
+        highlightBox: {
+          badge: "SERTIFIKAT AKREDITASI LAMDIK • NOMOR 002280",
+          title: "Peringkat Akreditasi: UNGGUL (Keputusan LAMDIK No. 586/SK/LAMDIK/AK/S/VI/2024)",
+          details: [
+            "Masa Berlaku: 13 Maret 2024 sampai dengan 12 Maret 2029",
+            "Ditetapkan di Jakarta, 6 Juni 2024 • Ketua Umum LAMDIK: Prof. Dr. Muchlas Samani",
+            "Akreditasi Perguruan Tinggi (BAN-PT): UNGGUL (No. 2237/SK/BAN-PT/AK/PT/XII/2024)"
+          ]
+        },
+        docs: [
+          { tag: "AKREDITASI PRODI", name: "a. Sertifikat Akreditasi UNGGUL LAMDIK (No. 586/SK/LAMDIK/AK/S/VI/2024)", meta: "Berlaku 13 Maret 2024 – 12 Maret 2029" },
+          { tag: "AKREDITASI PT", name: "b. Keputusan BAN-PT Akreditasi Perguruan Tinggi UIN STS Jambi", meta: "No. 2237/SK/BAN-PT/AK/PT/XII/2024 • Status Unggul" }
         ]
       },
       {
-        code: '11.7',
-        category: 'mutu',
-        categoryLabel: 'Mutu, Survei & Akreditasi',
-        title: 'Survei Kepuasan Interested Parties (Kompetensi Lulusan)',
-        action: 'Lampirkan',
-        status: 'lengkap',
-        statusText: 'Lengkap (493 Responden)',
-        icon: 'fa-square-poll-vertical',
-        summary: 'Hasil survei persepsi pengguna lulusan FTK di lapangan mencakup 9 dimensi kompetensi dan 27 indikator dari 334 institusi mitra.',
-        keywords: '11.7 survei kepuasan pengguna lulusan interested parties 493 responden 334 institusi 3.13 etika 3.37 bahasa asing 2.74',
-        documents: [
-          { name: 'Dashboard Profil Kompetensi Lulusan FTK Berdasarkan Survei Pengguna', type: 'Laporan Interaktif', note: 'Diperbarui: 2 Desember 2026 • FTK Terdepan Terdata Terpercaya' },
-          { name: 'Rekapitulasi 493 Responden dari 334 Institusi Pengguna Lulusan', type: 'Data Survei', note: 'Rata-rata skor keseluruhan: 3.13 / 4.00 (27 Indikator)' },
-          { name: 'Analisis Kekuatan & Perbaikan: Etika (3.37/4) & Bahasa Asing (2.74/4)', type: 'Evaluasi Mutu', note: 'Dasar tindak lanjut peningkatan kurikulum 2026' }
+        code: "11.7",
+        action: "Lampirkan",
+        category: "Mutu & Akreditasi",
+        status: "Lengkap",
+        title: "Survei Kepuasan Interested Parties (Pengguna Lulusan)",
+        summary: "Visualisasi interaktif profil kompetensi lulusan FTK berdasarkan survei 493 responden dari 334 institusi pengguna lulusan di lapangan.",
+        surveyStats: {
+          respondents: "493 Responden (334 Institusi)",
+          avgScore: "3.13 / 4.00",
+          strongest: "Etika (3.37 / 4.00)",
+          improvement: "Bahasa Asing (2.74 / 4.00)",
+          dimensions: [
+            { label: "Etika & Integritas", score: 3.37 },
+            { label: "Kerjasama Tim", score: 3.28 },
+            { label: "Keahlian Bidang Ilmu (Pedagogik & Matematika)", score: 3.21 },
+            { label: "Pengembangan Diri", score: 3.16 },
+            { label: "Komunikasi", score: 3.12 },
+            { label: "Penggunaan Teknologi Informasi", score: 3.08 },
+            { label: "Bahasa Asing", score: 2.74 }
+          ]
+        },
+        docs: [
+          { tag: "LAPORAN SURVEI", name: "a. Laporan Survei Kepuasan Pengguna Lulusan FTK", meta: "493 Responden dari 334 Institusi • Skor Rata-rata 3.13/4" },
+          { tag: "DASHBOARD", name: "b. Visualisasi 9 Dimensi Kompetensi & 27 Indikator", meta: "FTK Terdepan Terdata Terpercaya" }
         ]
       },
       {
-        code: '11.8',
-        category: 'mutu',
-        categoryLabel: 'Mutu, Survei & Akreditasi',
-        title: 'Hasil EDOM (Evaluasi Dosen oleh Mahasiswa)',
-        action: 'Lampirkan',
-        status: 'lengkap',
-        statusText: 'Lengkap (3 Periode Semester)',
-        icon: 'fa-user-check',
-        summary: 'Laporan hasil evaluasi kinerja pembelajaran dosen oleh mahasiswa untuk 3 semester terakhir yang telah selesai dilaksanakan.',
-        keywords: '11.8 edom evaluasi dosen oleh mahasiswa genap 2024 2025 ganjil 2025 2026',
-        documents: [
-          { name: '1. Laporan Hasil EDOM Semester Genap Tahun Akademik 2024/2025', type: 'Laporan EDOM', note: 'Rekapitulasi evaluasi seluruh mata kuliah semester genap' },
-          { name: '2. Laporan Hasil EDOM Semester Ganjil Tahun Akademik 2025/2026', type: 'Laporan EDOM', note: 'Rekapitulasi evaluasi seluruh mata kuliah semester ganjil' },
-          { name: '3. Laporan Hasil EDOM Semester Genap Tahun Akademik 2025/2026', type: 'Laporan EDOM', note: 'Rekapitulasi evaluasi semester terakhir selesai' }
+        code: "11.8",
+        action: "Lampirkan",
+        category: "Mutu & Akreditasi",
+        status: "Lengkap",
+        title: "Hasil Evaluasi Dosen oleh Mahasiswa (EDOM)",
+        summary: "Rekapitulasi hasil evaluasi kinerja dosen dalam proses perkuliahan untuk tiga semester terakhir yang telah selesai dilaksanakan.",
+        docs: [
+          { tag: "EDOM 2024/2025", name: "1. Laporan Hasil EDOM Semester Genap 2024/2025", meta: "Evaluasi Perkuliahan Program Studi Tadris Matematika" },
+          { tag: "EDOM 2025/2026", name: "2. Laporan Hasil EDOM Semester Ganjil 2025/2026", meta: "Evaluasi Perkuliahan Program Studi Tadris Matematika" },
+          { tag: "EDOM 2025/2026", name: "3. Laporan Hasil EDOM Semester Genap 2025/2026", meta: "Evaluasi Perkuliahan Program Studi Tadris Matematika" }
         ]
       },
       {
-        code: '11.9',
-        category: 'mutu',
-        categoryLabel: 'Mutu, Survei & Akreditasi',
-        title: 'Pengelolaan Komplain Interested Parties (SPMI Keluhan)',
-        action: 'Lampirkan',
-        status: 'lengkap',
-        statusText: 'Sistem Aktif (FM/LPM/07/01)',
-        icon: 'fa-comments',
-        summary: 'Sistem dan bukti pengelolaan keluhan pelanggan/stakeholder sesuai Formulir FM/LPM/07/01 Standar LAMDIK 3.0 untuk siklus PPEPP.',
-        keywords: '11.9 komplain keluhan pelanggan interested parties spmi fm lpm 07 01 lamdik 3.0 ppepp',
-        documents: [
-          { name: 'Formulir Keluhan & Ketidaksesuaian Layanan (Kode: FM/LPM/07/01)', type: 'Standar LAMDIK 3.0', note: 'Portal pengaduan daring dengan sistem pelacakan tiket' },
-          { name: 'Log Tindak Lanjut Pengaduan & Penyelesaian PPEPP', type: 'Bukti Audit', note: 'Dokumentasi respons unit layanan terhadap masukan mahasiswa & mitra' }
+        code: "11.9",
+        action: "Lampirkan",
+        category: "Mutu & Akreditasi",
+        status: "Lengkap",
+        title: "Pengelolaan Komplain & Keluhan Interested Parties",
+        summary: "Sistem manajemen pengaduan pelanggan SPMI (Formulir FM/LPM/07/01 Standar LAMDIK 3.0) beserta pelacakan tiket dan tindak lanjut PPEPP.",
+        docs: [
+          { tag: "FORMULIR SPMI", name: "a. Formulir Keluhan & Ketidaksesuaian Layanan (FM/LPM/07/01)", meta: "Standar LAMDIK 3.0 • Pelacakan Tiket & Login Pimpinan/GJM" },
+          { tag: "TINDAK LANJUT", name: "b. Rekap Penanganan Komplain & Evaluasi PPEPP", meta: "Bukti Penyelesaian Aduan Pemangku Kepentingan" }
         ]
       },
       {
-        code: '11.10',
-        category: 'mutu',
-        categoryLabel: 'Mutu, Survei & Akreditasi',
-        title: 'Dokumen Evaluasi Diri Terakhir (LED)',
-        action: 'Lampirkan',
-        status: 'proses',
-        statusText: 'Sedang Proses untuk 2028',
-        icon: 'fa-file-pen',
-        summary: 'Laporan Evaluasi Diri (LED) Program Studi Tadris Matematika sebagai dokumen analisis komprehensif persiapan siklus akreditasi berikutnya.',
-        keywords: '11.10 led laporan evaluasi diri 2028 proses',
-        highlightNote: 'Status Audit: Penyusunan dan pemutakhiran Dokumen Evaluasi Diri (LED) sedang dalam proses persiapan untuk siklus tahun 2028.',
-        documents: [
-          { name: 'Draft Dokumen Evaluasi Diri (LED) Program Studi Tadris Matematika', type: 'Dalam Penyusunan', note: 'Target siklus evaluasi & akreditasi tahun 2028' }
+        code: "11.10",
+        action: "Lampirkan",
+        category: "Mutu & Akreditasi",
+        status: "Dalam Proses",
+        title: "Laporan Evaluasi Diri (LED) Terakhir",
+        summary: "Dokumen Laporan Evaluasi Diri Program Studi Tadris Matematika yang sedang dalam tahap penyusunan untuk siklus akreditasi tahun 2028.",
+        docs: [
+          { tag: "DOKUMEN LED", name: "a. Draf Laporan Evaluasi Diri (LED) Siklus 2028", meta: "Status: Sedang dalam proses penyusunan tim taskforce" }
         ]
       },
       {
-        code: '11.11',
-        category: 'mutu',
-        categoryLabel: 'Mutu, Survei & Akreditasi',
-        title: 'Laporan Kinerja Program Studi (LKPS)',
-        action: 'Lampirkan',
-        status: 'lengkap',
-        statusText: 'Lengkap (Tahun 2023)',
-        icon: 'fa-table-list',
-        summary: 'Dokumen Laporan Kinerja Program Studi (LKPS) Tadris Matematika Tahun 2023 yang memuat data kuantitatif capaian Tridharma.',
-        keywords: '11.11 lkps laporan kinerja program studi tahun 2023',
-        documents: [
-          { name: 'Dokumen LKPS Program Studi Tadris Matematika Tahun 2023', type: 'Laporan Kuantitatif', note: 'Data kinerja dosen, mahasiswa, kurikulum, penelitian & PkM' }
+        code: "11.11",
+        action: "Lampirkan",
+        category: "Mutu & Akreditasi",
+        status: "Lengkap",
+        title: "Laporan Kinerja Program Studi (LKPS)",
+        summary: "Dokumen data kuantitatif capaian kinerja tridharma perguruan tinggi Program Studi Tadris Matematika Tahun 2023.",
+        docs: [
+          { tag: "DOKUMEN LKPS", name: "a. Laporan Kinerja Program Studi (LKPS) Tahun 2023", meta: "Prodi Tadris Matematika FTK UIN STS Jambi" }
         ]
       }
     ];
 
-    // 2. DATA 9 DIMENSI SURVEI KOMPETENSI LULUSAN (ITEM 11.7)
-    const competencyDimensions = [
-      { name: 'Etika & Integritas Profesi', score: 3.37, note: 'Kompetensi Terkuat' },
-      { name: 'Kerjasama Tim (Teamwork)', score: 3.28, note: 'Sangat Baik' },
-      { name: 'Keahlian Bidang Ilmu (Pedagogik & Mat)', score: 3.22, note: 'Sangat Baik' },
-      { name: 'Pengembangan Diri & Pembelajar Sepanjang Hayat', score: 3.19, note: 'Sangat Baik' },
-      { name: 'Tanggung Jawab & Kedisiplinan Kerja', score: 3.16, note: 'Sangat Baik' },
-      { name: 'Komunikasi Interpersonal & Publik', score: 3.10, note: 'Baik' },
-      { name: 'Penggunaan Teknologi Informasi (TI)', score: 3.08, note: 'Baik' },
-      { name: 'Kepemimpinan & Pengambilan Keputusan', score: 3.03, note: 'Baik' },
-      { name: 'Penguasaan Bahasa Asing', score: 2.74, note: 'Area Perbaikan' }
-    ];
-
-    // 3. STATE MANAGEMENT
-    let currentCategory = 'all';
-    let currentViewMode = 'grid';
+    // =========================================================================
+    // STATE APLIKASI & UTILITAS GOOGLE DRIVE
+    // =========================================================================
+    let currentViewMode = "grid";
     let currentModalCode = null;
-    let verifiedCodes = new Set(['11.1', '11.3', '11.4', '11.5', '11.6', '11.7', '11.8', '11.9', '11.11']);
+    let verifiedItems = JSON.parse(localStorage.getItem("iso2025_verified_items") || "{}");
 
-    // Sample initial SPMI tickets
-    let spmiTickets = [
-      {
-        code: 'SPMI-2025-014',
-        date: '14 Okt 2025',
-        statusPelapor: 'Mahasiswa',
-        nama: 'Ahmad Fauzan',
-        nim: '208210042',
-        unit: 'Laboratorium Komputer Matematika',
-        jenis: 'Sarana & Prasarana Laboratorium',
-        judul: 'Pembaruan Lisensi & Modul Praktikum Geogebra 3D',
-        kronologi: 'Mohon pembaruan versi aplikasi Geogebra pada 5 unit komputer meja barat untuk kelancaran praktikum Geometri Ruang.',
-        statusTiket: 'Selesai Ditindaklanjuti'
-      },
-      {
-        code: 'SPMI-2026-003',
-        date: '18 Nov 2026',
-        statusPelapor: 'Mahasiswa',
-        nama: 'Siti Rahmawati',
-        nim: '208220019',
-        unit: 'Administrasi Prodi Tadris Matematika',
-        jenis: 'Administrasi Tugas Akhir & Munaqasah',
-        judul: 'Sinkronisasi Jadwal Seminar Proposal Gelombang II',
-        kronologi: 'Konfirmasi penerbitan surat undangan penguji seminar proposal agar dapat disesuaikan dengan jadwal praktikum mikro.',
-        statusTiket: 'Dalam Proses GJM'
+    /**
+     * Mengubah link Google Drive apapun menjadi URL Preview (untuk iframe)
+     * dan URL Direct Download (untuk unduhan langsung).
+     */
+    function parseGoogleDriveUrl(rawUrl) {
+      if (!rawUrl || rawUrl.trim() === "") {
+        return { valid: false, previewUrl: "", downloadUrl: "", originalUrl: "" };
       }
-    ];
+      const cleanUrl = rawUrl.trim();
+      // Deteksi ID file Google Drive (/file/d/ID/ atau ?id=ID)
+      const fileMatch = cleanUrl.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || cleanUrl.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (fileMatch && fileMatch[1]) {
+        const fileId = fileMatch[1];
+        return {
+          valid: true,
+          previewUrl: `https://drive.google.com/file/d/${fileId}/preview`,
+          downloadUrl: `https://drive.google.com/uc?export=download&id=${fileId}`,
+          originalUrl: cleanUrl
+        };
+      }
+      // Deteksi link folder Google Drive (/drive/folders/ID)
+      const folderMatch = cleanUrl.match(/\/folders\/([a-zA-Z0-9_-]+)/);
+      if (folderMatch && folderMatch[1]) {
+        const folderId = folderMatch[1];
+        return {
+          valid: true,
+          previewUrl: `https://drive.google.com/embeddedfolderview?id=${folderId}#list`,
+          downloadUrl: cleanUrl,
+          originalUrl: cleanUrl
+        };
+      }
+      // Jika berupa URL PDF langsung (misal dari hosting kampus / GitHub)
+      return {
+        valid: true,
+        previewUrl: cleanUrl,
+        downloadUrl: cleanUrl,
+        originalUrl: cleanUrl
+      };
+    }
 
-    // 4. RENDER AUDIT CARDS
-    function renderAuditCards() {
-      const container = document.getElementById('audit-cards-container');
-      const emptyState = document.getElementById('empty-state');
-      const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
-      const statusFilter = document.getElementById('status-filter').value;
-      const actionFilter = document.getElementById('action-filter').value;
+    // =========================================================================
+    // FUNGSI PRATINJAU & UNDUH DOKUMEN
+    // =========================================================================
+    function previewAuditDoc(code, docIndex, docTitle) {
+      const linkConfig = GOOGLE_DRIVE_LINKS[code];
+      const rawUrl = linkConfig && linkConfig.dokumen ? linkConfig.dokumen[docIndex] : "";
+      const parsed = parseGoogleDriveUrl(rawUrl);
 
-      // Show/Hide clear button
-      document.getElementById('clear-search-btn').classList.toggle('hidden', searchQuery.length === 0);
-
-      const filtered = auditItems.filter(item => {
-        const matchCategory = currentCategory === 'all' || item.category === currentCategory;
-        const matchStatus = statusFilter === 'all' || item.status === statusFilter;
-        const matchAction = actionFilter === 'all' || item.action === actionFilter;
-
-        const searchableText = `${item.code} ${item.title} ${item.summary} ${item.keywords} ${item.documents.map(d => d.name).join(' ')}`.toLowerCase();
-        const matchSearch = !searchQuery || searchableText.includes(searchQuery);
-
-        return matchCategory && matchStatus && matchAction && matchSearch;
-      });
-
-      document.getElementById('visible-count').textContent = filtered.length;
-
-      if (filtered.length === 0) {
-        container.innerHTML = '';
-        container.classList.add('hidden');
-        emptyState.classList.remove('hidden');
+      if (!parsed.valid) {
+        alert(
+          `Link Google Drive untuk:\n"${docTitle}" (Kode ${code})\n\nbelum diisi di file index.html.\nSilakan tempelkan link Google Drive pada variabel GOOGLE_DRIVE_LINKS["${code}"].dokumen[${docIndex}].`
+        );
         return;
       }
 
-      container.classList.remove('hidden');
-      emptyState.classList.add('hidden');
+      document.getElementById("previewLoader").style.display = "flex";
+      document.getElementById("previewDocTitle").textContent = `[Kode ${code}] ${docTitle}`;
+      document.getElementById("previewDocFrame").src = parsed.previewUrl;
+      document.getElementById("previewDownloadDirectBtn").href = parsed.downloadUrl;
+      document.getElementById("previewOpenNewTabBtn").href = parsed.originalUrl;
 
-      if (currentViewMode === 'grid') {
-        container.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
-      } else {
-        container.className = 'grid grid-cols-1 gap-3.5';
+      const modal = document.getElementById("docPreviewModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function downloadSingleAuditDoc(code, docIndex, docTitle) {
+      const linkConfig = GOOGLE_DRIVE_LINKS[code];
+      const rawUrl = linkConfig && linkConfig.dokumen ? linkConfig.dokumen[docIndex] : "";
+      const parsed = parseGoogleDriveUrl(rawUrl);
+
+      if (!parsed.valid) {
+        alert(
+          `Link unduhan Google Drive untuk:\n"${docTitle}" (Kode ${code})\n\nbelum diisi di file index.html.`
+        );
+        return;
+      }
+      window.open(parsed.downloadUrl, "_blank", "noopener");
+    }
+
+    function downloadCurrentBundle() {
+      if (!currentModalCode) return;
+      const item = AUDIT_DATA.find(d => d.code === currentModalCode);
+      const linkConfig = GOOGLE_DRIVE_LINKS[currentModalCode];
+      const rawBundleUrl = linkConfig ? linkConfig.bundel : "";
+      const parsed = parseGoogleDriveUrl(rawBundleUrl);
+
+      if (!parsed.valid) {
+        alert(
+          `Link Bundel Google Drive untuk Kode ${currentModalCode} (${item.title}) belum diisi.\n\nSilakan masukkan link file/folder Google Drive pada variabel GOOGLE_DRIVE_LINKS["${currentModalCode}"].bundel di index.html.`
+        );
+        return;
+      }
+      window.open(parsed.downloadUrl, "_blank", "noopener");
+    }
+
+    function closeDocPreview() {
+      const modal = document.getElementById("docPreviewModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("previewDocFrame").src = "";
+    }
+
+    // =========================================================================
+    // RENDER KARTU & TABEL AUDIT
+    // =========================================================================
+    function updateAuditProgress() {
+      const total = AUDIT_DATA.length;
+      const verifiedCount = AUDIT_DATA.filter(item => verifiedItems[item.code]).length;
+      const percent = Math.round((verifiedCount / total) * 100);
+      document.getElementById("auditProgressText").textContent = `${verifiedCount} / ${total} Item Terverifikasi (${percent}%)`;
+      document.getElementById("auditProgressBar").style.width = `${percent}%`;
+    }
+
+    function countConfiguredLinks(code) {
+      const cfg = GOOGLE_DRIVE_LINKS[code];
+      if (!cfg) return 0;
+      const docCount = (cfg.dokumen || []).filter(url => url && url.trim() !== "").length;
+      return docCount;
+    }
+
+    function renderAuditItems() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const catFilter = document.getElementById("categoryFilter").value;
+      const statFilter = document.getElementById("statusFilter").value;
+      const container = document.getElementById("auditContainer");
+
+      const filtered = AUDIT_DATA.filter(item => {
+        const isVerified = !!verifiedItems[item.code];
+        const matchQuery =
+          item.code.toLowerCase().includes(query) ||
+          item.title.toLowerCase().includes(query) ||
+          item.summary.toLowerCase().includes(query) ||
+          item.docs.some(d => d.name.toLowerCase().includes(query) || d.meta.toLowerCase().includes(query)) ||
+          (item.praktikumList && item.praktikumList.some(p => p.toLowerCase().includes(query)));
+
+        const matchCat = catFilter === "all" || item.category === catFilter;
+        const matchStat =
+          statFilter === "all" ||
+          (statFilter === "verified" && isVerified) ||
+          (statFilter === "unverified" && !isVerified) ||
+          item.status === statFilter;
+
+        return matchQuery && matchCat && matchStat;
+      });
+
+      if (filtered.length === 0) {
+        container.className = "block";
+        container.innerHTML = `
+          <div class="glass-card rounded-3xl p-10 text-center space-y-3">
+            <div class="text-4xl">🔎</div>
+            <h3 class="text-lg font-extrabold text-slate-800">Dokumen Tidak Ditemukan</h3>
+            <p class="text-sm text-slate-500">Tidak ada klausul audit yang cocok dengan kata kunci atau filter Anda.</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold">Reset Pencarian</button>
+          </div>
+        `;
+        return;
       }
 
-      container.innerHTML = filtered.map(item => {
-        const isVerified = verifiedCodes.has(item.code);
-        const isProses = item.status === 'proses';
+      if (currentViewMode === "grid") {
+        container.className = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5";
+        container.innerHTML = filtered.map(item => {
+          const isVerified = !!verifiedItems[item.code];
+          const statusColor = item.status === "Lengkap"
+            ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+            : "bg-amber-100 text-amber-800 border-amber-200";
+          const linkedCount = countConfiguredLinks(item.code);
 
-        const statusBadge = isProses
-          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> ${item.statusText}</span>`
-          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-uin-emerald border border-emerald-200"><i class="fa-solid fa-circle-check text-[10px]"></i> ${item.statusText}</span>`;
-
-        const actionBadge = item.action === 'Lampirkan'
-          ? `<span class="text-[11px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200/70">Lampirkan</span>`
-          : `<span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/70">Siapkan</span>`;
-
-        if (currentViewMode === 'list') {
           return `
-            <div onclick="openItemModal('${item.code}')" class="bento-card cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div class="flex items-start sm:items-center gap-4 min-w-0">
-                <div class="w-12 h-12 rounded-xl ${isProses ? 'bg-amber-500' : 'bg-uin-emerald'} text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
-                  ${item.code}
-                </div>
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 mb-1">
-                    ${actionBadge}
-                    ${statusBadge}
-                    ${isVerified ? `<span class="text-[11px] font-bold text-emerald-700"><i class="fa-solid fa-check-double"></i> Terverifikasi</span>` : ''}
-                  </div>
-                  <h3 class="font-display font-bold text-base text-uin-navy truncate">${item.title}</h3>
-                  <p class="text-xs text-slate-500 truncate mt-0.5">${item.summary}</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <span class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-uin-emerald hover:text-white text-xs font-semibold text-uin-navy transition flex items-center gap-1.5">
-                  Buka Bukti <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                </span>
-              </div>
-            </div>
-          `;
-        }
-
-        // Grid View Card
-        return `
-          <div onclick="openItemModal('${item.code}')" class="bento-card cursor-pointer bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/90 shadow-soft flex flex-col justify-between group">
-            <div>
-              <!-- Card Top Header -->
-              <div class="flex items-center justify-between gap-2 mb-4">
-                <div class="flex items-center gap-2.5">
-                  <span class="px-3 py-1.5 rounded-xl ${isProses ? 'bg-amber-500' : 'bg-uin-emerald'} text-white font-display font-extrabold text-xs tracking-wide shadow-sm">
+            <article onclick="openDetailModal('${item.code}')" class="glass-card bento-hover rounded-3xl p-5 flex flex-col justify-between cursor-pointer relative group">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-white group-hover:bg-emerald-700 transition">
                     Kode ${item.code}
                   </span>
-                  ${actionBadge}
-                </div>
-                <div class="w-9 h-9 rounded-xl bg-slate-50 group-hover:bg-emerald-50 text-slate-500 group-hover:text-uin-emerald flex items-center justify-center transition">
-                  <i class="fa-solid ${item.icon}"></i>
-                </div>
-              </div>
-
-              <!-- Title & Summary -->
-              <h3 class="font-display font-bold text-base sm:text-[17px] text-uin-navy group-hover:text-uin-emerald transition leading-snug mb-2">
-                ${item.title}
-              </h3>
-              <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
-                ${item.summary}
-              </p>
-
-              <!-- Preview of First 2 Documents -->
-              <div class="space-y-1.5 mb-5">
-                ${item.documents.slice(0, 2).map(doc => `
-                  <div class="flex items-center gap-2 text-[11px] text-slate-600 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
-                    <i class="fa-regular fa-file-lines text-uin-emerald shrink-0"></i>
-                    <span class="truncate font-medium">${doc.name}</span>
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusColor}">
+                      ${item.status}
+                    </span>
+                    ${isVerified ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-800" title="Terverifikasi Auditor">✓ Sah</span>` : ""}
                   </div>
-                `).join('')}
-                ${item.documents.length > 2 ? `<p class="text-[11px] font-semibold text-uin-teal pl-1">+ ${item.documents.length - 2} berkas bukti lainnya...</p>` : ''}
+                </div>
+
+                <div>
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700 mb-1">${item.category} • ${item.action}</div>
+                  <h3 class="text-base font-extrabold text-slate-900 group-hover:text-emerald-800 transition leading-snug">
+                    ${item.title}
+                  </h3>
+                </div>
+
+                <p class="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                  ${item.summary}
+                </p>
               </div>
-            </div>
 
-            <!-- Card Footer -->
-            <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
-              ${statusBadge}
-              <span class="text-xs font-bold text-uin-navy group-hover:text-uin-emerald flex items-center gap-1 transition">
-                Detail <i class="fa-solid fa-chevron-right text-[10px]"></i>
-              </span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // 5. FILTER & VIEW CONTROLS
-    function setCategory(cat) {
-      currentCategory = cat;
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.className = 'cat-pill active px-3.5 py-2 rounded-xl text-xs font-semibold bg-uin-navy text-white transition';
-        } else {
-          btn.className = 'cat-pill px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200/70 transition';
-        }
-      });
-      renderAuditCards();
-    }
-
-    function setViewMode(mode) {
-      currentViewMode = mode;
-      const btnGrid = document.getElementById('btn-grid-view');
-      const btnList = document.getElementById('btn-list-view');
-      if (mode === 'grid') {
-        btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-uin-emerald text-white flex items-center gap-1.5 transition';
-        btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-uin-navy flex items-center gap-1.5 transition';
+              <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                <span class="font-semibold text-slate-500">
+                  📄 ${item.docs.length} Berkas ${linkedCount > 0 ? `<span class="text-emerald-600 font-bold">(${linkedCount} aktif)</span>` : ""}
+                </span>
+                <span class="font-bold text-emerald-700 group-hover:translate-x-1 transition-transform">
+                  Buka Bukti →
+                </span>
+              </div>
+            </article>
+          `;
+        }).join("");
       } else {
-        btnList.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-uin-emerald text-white flex items-center gap-1.5 transition';
-        btnGrid.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-uin-navy flex items-center gap-1.5 transition';
+        container.className = "block glass-card rounded-3xl overflow-hidden shadow-sm";
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+                  <th class="py-3.5 px-4">Kode</th>
+                  <th class="py-3.5 px-4">Tindakan</th>
+                  <th class="py-3.5 px-4">Bukti Audit & Rincian</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm">
+                ${filtered.map(item => `
+                  <tr onclick="openDetailModal('${item.code}')" class="hover:bg-emerald-50/60 cursor-pointer transition">
+                    <td class="py-3.5 px-4 font-extrabold text-slate-900 whitespace-nowrap">${item.code}</td>
+                    <td class="py-3.5 px-4">
+                      <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-700">${item.action}</span>
+                    </td>
+                    <td class="py-3.5 px-4">
+                      <div class="font-bold text-slate-900">${item.title}</div>
+                      <div class="text-xs text-slate-500 mt-0.5">${item.docs.length} item dokumen pendukung</div>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                      <span class="px-2.5 py-1 rounded-full text-xs font-bold ${item.status === 'Lengkap' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                        ${item.status}
+                      </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                      <button class="px-3 py-1.5 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-600">
+                        Lihat & Unduh
+                      </button>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
       }
-      renderAuditCards();
     }
 
-    function handleFilterChange() {
-      renderAuditCards();
-    }
-
-    function clearSearch() {
-      document.getElementById('search-input').value = '';
-      renderAuditCards();
-    }
-
-    function resetAllFilters() {
-      document.getElementById('search-input').value = '';
-      document.getElementById('status-filter').value = 'all';
-      document.getElementById('action-filter').value = 'all';
-      setCategory('all');
-    }
-
-    // 6. MODAL DETAIL BUKTI AUDIT
-    function openItemModal(code) {
-      const item = auditItems.find(i => i.code === code);
+    // =========================================================================
+    // MODAL DETAIL ITEM AUDIT
+    // =========================================================================
+    function openDetailModal(code) {
+      const item = AUDIT_DATA.find(d => d.code === code);
       if (!item) return;
+
       currentModalCode = code;
+      document.getElementById("modalCodeBadge").textContent = `Kode ${item.code}`;
+      document.getElementById("modalActionBadge").textContent = `TINDAKAN: ${item.action.toUpperCase()}`;
+      document.getElementById("modalStatusBadge").textContent = `${item.status} (${item.docs.length} Berkas)`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalVerifyCheckbox").checked = !!verifiedItems[item.code];
 
-      document.getElementById('modal-code-badge').textContent = `Kode ${item.code}`;
-      document.getElementById('modal-action-badge').textContent = `Tindakan: ${item.action}`;
-      document.getElementById('modal-status-badge').textContent = item.statusText;
-      document.getElementById('modal-status-badge').className = item.status === 'proses'
-        ? 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-amber-100 text-amber-800'
-        : 'text-[11px] font-bold px-2.5 py-0.5 rounded bg-emerald-100 text-emerald-800';
-      document.getElementById('modal-title').textContent = item.title;
-      document.getElementById('modal-verify-checkbox').checked = verifiedCodes.has(code);
+      let bodyHtml = `<p class="text-sm text-slate-600 leading-relaxed">${item.summary}</p>`;
 
-      let extraHtml = '';
+      // Highlight Box (untuk 11.2, 11.4, 11.5, 11.6)
+      if (item.highlightBox) {
+        bodyHtml += `
+          <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-emerald-950 text-white p-5 space-y-2.5 shadow-md border border-emerald-800">
+            <div class="text-[11px] font-extrabold tracking-wider uppercase text-amber-400">${item.highlightBox.badge}</div>
+            <div class="text-base sm:text-lg font-extrabold text-white">${item.highlightBox.title}</div>
+            <ul class="space-y-1 text-xs text-slate-300 pt-1">
+              ${item.highlightBox.details.map(det => `<li>• ${det}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
 
-      // Special Highlight Box for In-Progress items (11.2, 11.10)
-      if (item.highlightNote) {
-        extraHtml += `
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
-            <i class="fa-solid fa-clock-rotate-left text-amber-600 text-lg mt-0.5"></i>
-            <div>
-              <p class="font-bold text-xs uppercase tracking-wider text-amber-800">Catatan Status Dokumen</p>
-              <p class="text-xs sm:text-sm text-amber-900 mt-0.5">${item.highlightNote}</p>
+      // Daftar 11 Pedoman Praktikum (khusus Kode 11.3)
+      if (item.praktikumList) {
+        bodyHtml += `
+          <div class="rounded-2xl bg-teal-50/80 border border-teal-200 p-4 space-y-2.5">
+            <div class="text-xs font-extrabold text-teal-900 uppercase tracking-wider">Rincian 11 Pedoman Praktikum & SOP Laboratorium (Item h):</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700 font-medium">
+              ${item.praktikumList.map(p => `<div class="bg-white px-3 py-1.5 rounded-lg border border-teal-100">${p}</div>`).join("")}
             </div>
           </div>
         `;
       }
 
-      // Special 11 Practicum List for 11.3
-      if (item.practikumList) {
-        extraHtml += `
-          <div class="bg-emerald-50/70 rounded-2xl p-4 sm:p-5 border border-emerald-200/80">
-            <h4 class="font-display font-bold text-sm text-uin-navy mb-3 flex items-center gap-2">
-              <i class="fa-solid fa-flask text-uin-emerald"></i> Rincian 11 Pedoman Praktikum & SOP (Butir h)
-            </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${item.practikumList.map(p => `
-                <div class="bg-white px-3 py-2 rounded-xl border border-emerald-100 text-xs font-medium text-slate-700 flex items-center justify-between gap-2">
-                  <span>${p}</span>
-                  <span class="text-[10px] font-bold text-uin-emerald bg-emerald-50 px-2 py-0.5 rounded">SOP</span>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      // Special Case Study Detail for 11.4 (Skripsi)
-      if (item.caseStudyType === 'skripsi') {
-        extraHtml += `
-          <div class="bg-slate-900 text-white rounded-2xl p-5 space-y-4">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-3">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Berita Acara Munaqasah • FM/AK/27/03</span>
-                <h4 class="font-display font-bold text-base mt-0.5">Eriza Salsabila (NIM: 208180026)</h4>
+      // Visualisasi Grafik Survei Pengguna (khusus Kode 11.7)
+      if (item.surveyStats) {
+        bodyHtml += `
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <div class="text-[11px] text-slate-500 font-semibold">Total Responden</div>
+                <div class="text-sm font-extrabold text-slate-900 mt-0.5">${item.surveyStats.respondents}</div>
               </div>
-              <span class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold">
-                LULUS • Nilai 78,12 (B+) • IPK 3,61
-              </span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div class="bg-white/5 p-3 rounded-xl">
-                <p class="text-slate-400">Ketua & Sekretaris Sidang:</p>
-                <p class="font-semibold mt-0.5">Rosi Widia Asiani, S.Pd., M.Sc & Fitri Kumala Dewi, M.Pd</p>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <div class="text-[11px] text-slate-500 font-semibold">Rata-Rata Skor</div>
+                <div class="text-sm font-extrabold text-emerald-700 mt-0.5">${item.surveyStats.avgScore}</div>
               </div>
-              <div class="bg-white/5 p-3 rounded-xl">
-                <p class="text-slate-400">Pembimbing I & Pembimbing II:</p>
-                <p class="font-semibold mt-0.5">Prof. Dr. H. Martinis Yamin, M.Pd & Ainun Mardia, S.Pd., M.Sc</p>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <div class="text-[11px] text-slate-500 font-semibold">Kompetensi Terkuat</div>
+                <div class="text-sm font-extrabold text-teal-700 mt-0.5">${item.surveyStats.strongest}</div>
               </div>
-              <div class="bg-white/5 p-3 rounded-xl">
-                <p class="text-slate-400">Penguji I & Penguji II:</p>
-                <p class="font-semibold mt-0.5">Dr. Yusmarni, M.Pd & Tia Agnesa, S.Pd., M.Pd</p>
-              </div>
-              <div class="bg-white/5 p-3 rounded-xl">
-                <p class="text-slate-400">Mengetahui Ketua Prodi:</p>
-                <p class="font-semibold mt-0.5">Ali Murtadlo MS., S.Ag, M.Ag (NIP. 196810241998031001)</p>
+              <div class="bg-white p-3 rounded-xl border border-slate-200">
+                <div class="text-[11px] text-slate-500 font-semibold">Area Perbaikan</div>
+                <div class="text-sm font-extrabold text-amber-700 mt-0.5">${item.surveyStats.improvement}</div>
               </div>
             </div>
-          </div>
-        `;
-      }
-
-      // Special Case Study Detail for 11.5 (Wisuda & Ijazah)
-      if (item.caseStudyType === 'wisuda') {
-        extraHtml += `
-          <div class="bg-gradient-to-br from-emerald-900 to-slate-900 text-white rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between border-b border-white/15 pb-3">
-              <div>
-                <span class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Sertifikat Ijazah Nasional • S.Pd.</span>
-                <h4 class="font-display font-bold text-base mt-0.5">No. Ijazah: 201016842022025100043</h4>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 text-xs font-bold">Map Wisuda: 452 FTK</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <p><span class="text-slate-400">NIK:</span> <span class="font-mono">1571071502000101</span></p>
-              <p><span class="text-slate-400">TTL:</span> Jambi, 15 Februari 2000</p>
-              <p><span class="text-slate-400">Tanggal Lulus:</span> 07 Agustus 2025</p>
-              <p><span class="text-slate-400">Tanggal Ijazah:</span> 28 November 2025</p>
-              <p class="sm:col-span-2"><span class="text-slate-400">Domisili:</span> Jl. Sunan Pandanaran Rt 008, Kel. Pinang Merah, Kec. Alam Barajo, Kota Jambi 36129</p>
-            </div>
-          </div>
-        `;
-      }
-
-      document.getElementById('modal-body').innerHTML = `
-        <p class="text-slate-600 leading-relaxed">${item.summary}</p>
-        ${extraHtml}
-        <div>
-          <h4 class="font-display font-bold text-sm text-uin-navy mb-3 flex items-center gap-2">
-            <i class="fa-solid fa-folder-open text-uin-emerald"></i> Daftar Bukti Audit Terlampir (${item.documents.length} Item)
-          </h4>
-          <div class="space-y-2.5">
-            ${item.documents.map((doc, idx) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50/40 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition">
-                <div class="space-y-0.5">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">${doc.type}</span>
-                    <p class="font-semibold text-xs sm:text-sm text-uin-navy">${doc.name}</p>
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold text-slate-700">Grafik Capaian Kompetensi Lulusan (Skala 4.00):</div>
+              ${item.surveyStats.dimensions.map(dim => {
+                const pct = Math.round((dim.score / 4) * 100);
+                return `
+                  <div class="space-y-1">
+                    <div class="flex justify-between text-xs font-semibold">
+                      <span class="text-slate-700">${dim.label}</span>
+                      <span class="text-slate-900 font-bold">${dim.score.toFixed(2)} / 4</span>
+                    </div>
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-600 rounded-full" style="width: ${pct}%"></div>
+                    </div>
                   </div>
-                  <p class="text-xs text-slate-500 pl-0.5">${doc.note}</p>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // Daftar Dokumen + Tombol Pratinjau & Unduh Google Drive
+      const linkCfg = GOOGLE_DRIVE_LINKS[item.code] || { dokumen: [] };
+      bodyHtml += `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+              <span>📁</span>
+              <span>Daftar Bukti Audit Terlampir (${item.docs.length} Item)</span>
+            </h4>
+            ${item.code === "11.9" ? `<button onclick="closeDetailModal(); openSpmiModal();" class="text-xs font-bold text-emerald-700 hover:underline">Buka Simulasi Form SPMI →</button>` : ""}
+          </div>
+
+          <div class="space-y-2.5">
+            ${item.docs.map((doc, idx) => {
+              const rawUrl = linkCfg.dokumen ? linkCfg.dokumen[idx] : "";
+              const hasLink = rawUrl && rawUrl.trim() !== "";
+              return `
+                <div class="p-3.5 rounded-2xl bg-slate-50 hover:bg-white border border-slate-200 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-white border border-slate-300 text-slate-600">${doc.tag}</span>
+                      ${hasLink
+                        ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">● Link Drive Siap</span>`
+                        : `<span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-200 text-slate-600">○ Link Belum Diisi</span>`
+                      }
+                    </div>
+                    <div class="text-sm font-bold text-slate-900 leading-snug">${doc.name}</div>
+                    <div class="text-xs text-slate-500">${doc.meta}</div>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button
+                      onclick="previewAuditDoc('${item.code}', ${idx}, '${doc.name.replace(/'/g, "\\'")}')"
+                      class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-slate-800 hover:text-emerald-800 border border-slate-300 hover:border-emerald-400 text-xs font-bold flex items-center gap-1.5 shadow-sm transition">
+                      <span>👁️</span>
+                      <span>Pratinjau</span>
+                    </button>
+                    <button
+                      onclick="downloadSingleAuditDoc('${item.code}', ${idx}, '${doc.name.replace(/'/g, "\\'")}')"
+                      title="Unduh file ini dari Google Drive"
+                      class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1 shadow-sm transition">
+                      <span>⬇️</span>
+                      <span>Unduh</span>
+                    </button>
+                  </div>
                 </div>
-                <button onclick="previewDocument('${doc.name.replace(/'/g, "\\'")}')" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-white hover:bg-uin-emerald hover:text-white border border-slate-200 text-xs font-semibold text-uin-navy shrink-0 transition flex items-center gap-1.5">
-                  <i class="fa-regular fa-eye"></i> Pratinjau
-                </button>
-              </div>
-            `).join('')}
+              `;
+            }).join("")}
           </div>
         </div>
       `;
 
-      const modal = document.getElementById('audit-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
+      document.getElementById("modalBody").innerHTML = bodyHtml;
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
-    function closeModal() {
-      const modal = document.getElementById('audit-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
+    function closeDetailModal() {
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      currentModalCode = null;
     }
 
-    function toggleVerifyCurrentModal() {
+    function toggleCurrentItemVerify() {
       if (!currentModalCode) return;
-      const checked = document.getElementById('modal-verify-checkbox').checked;
-      if (checked) {
-        verifiedCodes.add(currentModalCode);
-        showToast(`Klausul ${currentModalCode} ditandai terverifikasi`, 'check');
-      } else {
-        verifiedCodes.delete(currentModalCode);
-        showToast(`Status verifikasi klausul ${currentModalCode} dibatalkan`, 'info');
-      }
-      updateVerifiedStats();
-      renderAuditCards();
+      verifiedItems[currentModalCode] = document.getElementById("modalVerifyCheckbox").checked;
+      localStorage.setItem("iso2025_verified_items", JSON.stringify(verifiedItems));
+      updateAuditProgress();
+      renderAuditItems();
     }
 
-    function updateVerifiedStats() {
-      const count = verifiedCodes.size;
-      const pct = Math.round((count / auditItems.length) * 100);
-      document.getElementById('verified-count').textContent = count;
-      document.getElementById('verified-percent').textContent = `${pct}%`;
-    }
-
-    function previewDocument(docName) {
-      showToast(`Membuka pratinjau digital: ${docName}`, 'file');
-    }
-
-    function simulateDownloadBundle() {
-      showToast(`Mengunduh bundel PDF Bukti Audit Klausul ${currentModalCode}...`, 'download');
-    }
-
-    // 7. SUMMARY MODAL (CHECKLIST AUDITOR)
-    function openAuditSummaryModal() {
-      const list = document.getElementById('summary-modal-list');
-      list.innerHTML = auditItems.map(item => {
-        const isChecked = verifiedCodes.has(item.code);
-        return `
-          <label class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-slate-50 px-2 rounded-lg">
-            <div class="flex items-center gap-3 min-w-0">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCodeFromSummary('${item.code}', this.checked)" class="w-4 h-4 rounded text-uin-emerald focus:ring-uin-emerald" />
-              <div class="min-w-0">
-                <p class="text-xs font-bold text-uin-navy truncate"><span class="text-uin-emerald">${item.code}</span> — ${item.title}</p>
-                <p class="text-[11px] text-slate-500">${item.statusText}</p>
-              </div>
-            </div>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded ${item.status === 'proses' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'} shrink-0">
-              ${item.status === 'proses' ? 'Proses' : 'Siap'}
-            </span>
-          </label>
-        `;
-      }).join('');
-
-      const modal = document.getElementById('summary-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSummaryModal() {
-      const modal = document.getElementById('summary-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function toggleCodeFromSummary(code, checked) {
-      if (checked) verifiedCodes.add(code);
-      else verifiedCodes.delete(code);
-      updateVerifiedStats();
-      renderAuditCards();
-    }
-
-    function resetChecklist() {
-      verifiedCodes = new Set(['11.1', '11.3', '11.4', '11.5', '11.6', '11.7', '11.8', '11.9', '11.11']);
-      updateVerifiedStats();
-      renderAuditCards();
-      openAuditSummaryModal();
-      showToast('Checklist auditor dikembalikan ke pengaturan default', 'info');
-    }
-
-    // 8. RENDER SURVEY BAR CHART (ITEM 11.7)
-    function renderCompetencyChart() {
-      const container = document.getElementById('competency-chart');
-      container.innerHTML = competencyDimensions.map(dim => {
-        const widthPct = ((dim.score / 4) * 100).toFixed(1);
-        let barColor = 'bg-teal-500';
-        let badgeClass = 'bg-teal-50 text-teal-700';
-
-        if (dim.score >= 3.15) {
-          barColor = 'bg-uin-emerald';
-          badgeClass = 'bg-emerald-50 text-uin-emerald';
-        } else if (dim.score < 3.0) {
-          barColor = 'bg-amber-500';
-          badgeClass = 'bg-amber-50 text-amber-800';
-        }
-
-        return `
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2 text-xs">
-              <span class="font-semibold text-uin-navy">${dim.name}</span>
-              <div class="flex items-center gap-2 shrink-0">
-                <span class="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-bold ${badgeClass}">${dim.note}</span>
-                <span class="font-mono font-extrabold text-uin-navy">${dim.score.toFixed(2)}</span>
-              </div>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${barColor} rounded-full transition-all duration-700" style="width: ${widthPct}%"></div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // 9. SPMI COMPLAINT FORM & TICKET TRACKER (ITEM 11.9)
-    function switchSpmiTab(tab) {
-      const btnAduan = document.getElementById('tab-buat-aduan');
-      const btnLacak = document.getElementById('tab-lacak-tiket');
-      const viewAduan = document.getElementById('spmi-view-aduan');
-      const viewLacak = document.getElementById('spmi-view-lacak');
-
-      if (tab === 'aduan') {
-        btnAduan.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-uin-emerald text-white flex items-center gap-1.5 transition';
-        btnLacak.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-uin-navy flex items-center gap-1.5 transition';
-        viewAduan.classList.remove('hidden');
-        viewLacak.classList.add('hidden');
-      } else {
-        btnLacak.className = 'px-4 py-2 rounded-lg text-xs font-semibold bg-uin-emerald text-white flex items-center gap-1.5 transition';
-        btnAduan.className = 'px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:text-uin-navy flex items-center gap-1.5 transition';
-        viewLacak.classList.remove('hidden');
-        viewAduan.classList.add('hidden');
-        renderTickets();
+    function resetAuditorChecklist() {
+      if (confirm("Reset semua tanda centang verifikasi auditor?")) {
+        verifiedItems = {};
+        localStorage.removeItem("iso2025_verified_items");
+        updateAuditProgress();
+        renderAuditItems();
       }
     }
 
-    function submitComplaint(e) {
+    // =========================================================================
+    // KONTROL FILTER, VIEW MODE & MODAL SPMI
+    // =========================================================================
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      const gridBtn = document.getElementById("gridViewBtn");
+      const listBtn = document.getElementById("listViewBtn");
+      if (mode === "grid") {
+        gridBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition";
+        listBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+      } else {
+        listBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-emerald-700 shadow-sm transition";
+        gridBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition";
+      }
+      renderAuditItems();
+    }
+
+    function quickFilter(code) {
+      document.getElementById("searchInput").value = code;
+      document.getElementById("categoryFilter").value = "all";
+      document.getElementById("statusFilter").value = "all";
+      renderAuditItems();
+    }
+
+    function resetFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("categoryFilter").value = "all";
+      document.getElementById("statusFilter").value = "all";
+      renderAuditItems();
+    }
+
+    function openSpmiModal() {
+      const modal = document.getElementById("spmiModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSpmiModal() {
+      const modal = document.getElementById("spmiModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function submitSpmiTicket(e) {
       e.preventDefault();
       const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const ticketCode = `SPMI-2026-${randomNum}`;
-
-      const newTicket = {
-        code: ticketCode,
-        date: '08 Des 2026',
-        statusPelapor: document.getElementById('spmi-status').value,
-        nama: document.getElementById('spmi-nama').value,
-        nim: document.getElementById('spmi-nim').value,
-        unit: document.getElementById('spmi-unit').value,
-        jenis: document.getElementById('spmi-jenis').value,
-        judul: document.getElementById('spmi-judul').value,
-        kronologi: document.getElementById('spmi-kronologi').value,
-        statusTiket: 'Diterima GJM (Menunggu Telaah)'
-      };
-
-      spmiTickets.unshift(newTicket);
-      document.getElementById('ticket-badge-count').textContent = spmiTickets.length;
-      document.getElementById('generated-ticket-code').textContent = ticketCode;
-      document.getElementById('ticket-success-box').classList.remove('hidden');
-      document.getElementById('spmi-complaint-form').reset();
-      showToast(`Tiket ${ticketCode} berhasil dibuat!`, 'check');
+      document.getElementById("generatedTicketCode").textContent = `SPMI-TM-${randomNum}`;
+      document.getElementById("spmiTicketResult").classList.remove("hidden");
     }
 
-    function copyTicketCode() {
-      const code = document.getElementById('generated-ticket-code').textContent;
-      const tempInput = document.createElement('input');
-      tempInput.value = code;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      document.execCommand('copy');
-      document.body.removeChild(tempInput);
-      showToast(`Kode tiket ${code} disalin ke clipboard`, 'check');
-    }
+    // Event Listeners
+    document.getElementById("searchInput").addEventListener("input", renderAuditItems);
+    document.getElementById("categoryFilter").addEventListener("change", renderAuditItems);
+    document.getElementById("statusFilter").addEventListener("change", renderAuditItems);
 
-    function renderTickets() {
-      const query = (document.getElementById('ticket-search-input')?.value || '').trim().toLowerCase();
-      const container = document.getElementById('tickets-list-container');
-
-      const filtered = spmiTickets.filter(t =>
-        !query ||
-        t.code.toLowerCase().includes(query) ||
-        t.judul.toLowerCase().includes(query) ||
-        t.unit.toLowerCase().includes(query)
-      );
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<p class="text-center text-xs text-slate-500 py-8">Tidak ditemukan tiket dengan kata kunci tersebut.</p>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(t => `
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-uin-navy text-white font-mono text-xs font-bold">${t.code}</span>
-              <span class="text-xs text-slate-500">${t.date} • ${t.statusPelapor}</span>
-            </div>
-            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
-              ${t.statusTiket}
-            </span>
-          </div>
-          <h4 class="font-display font-bold text-sm text-uin-navy">${t.judul}</h4>
-          <p class="text-xs text-slate-600">${t.kronologi}</p>
-          <div class="pt-1 flex flex-wrap items-center gap-4 text-[11px] text-slate-500">
-            <span><i class="fa-solid fa-building text-uin-emerald mr-1"></i> Unit: <strong>${t.unit}</strong></span>
-            <span><i class="fa-solid fa-tag text-amber-600 mr-1"></i> ${t.jenis}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // 10. TOAST HELPER
-    let toastTimer = null;
-    function showToast(msg, type = 'check') {
-      const toast = document.getElementById('toast-box');
-      const icon = document.getElementById('toast-icon');
-      document.getElementById('toast-message').textContent = msg;
-
-      if (type === 'download') {
-        icon.className = 'fa-solid fa-circle-arrow-down text-amber-400 text-base';
-      } else if (type === 'file') {
-        icon.className = 'fa-solid fa-file-pdf text-emerald-400 text-base';
-      } else {
-        icon.className = 'fa-solid fa-circle-check text-emerald-400 text-base';
-      }
-
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3200);
-    }
-
-    // Close modals on Escape key or backdrop click
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') {
-        closeModal();
-        closeSummaryModal();
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        if (!document.getElementById("docPreviewModal").classList.contains("hidden")) {
+          closeDocPreview();
+        } else if (!document.getElementById("detailModal").classList.contains("hidden")) {
+          closeDetailModal();
+        } else if (!document.getElementById("spmiModal").classList.contains("hidden")) {
+          closeSpmiModal();
+        }
       }
     });
 
-    document.getElementById('audit-modal').addEventListener('click', e => {
-      if (e.target.id === 'audit-modal') closeModal();
-    });
-
-    document.getElementById('summary-modal').addEventListener('click', e => {
-      if (e.target.id === 'summary-modal') closeSummaryModal();
-    });
-
-    // INITIALIZE PAGE
-    window.addEventListener('DOMContentLoaded', () => {
-      renderAuditCards();
-      renderCompetencyChart();
-      updateVerifiedStats();
-    });
+    // Inisialisasi Awal
+    updateAuditProgress();
+    renderAuditItems();
   </script>
 </body>
 </html>
